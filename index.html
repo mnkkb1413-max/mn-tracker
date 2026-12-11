@@ -1143,21 +1143,29 @@
     function closeLightbox() { document.getElementById('lightbox').classList.remove('show'); }
 
     // ---------- CLOUD CONFIG & SUPABASE INIT ----------
+    function cleanCfgVal(v) {
+      return String(v || '').trim().replace(/^["'“”]+|["'“”]+$/g, '').replace(/\/+$/, '');
+    }
     function getEffectiveCloudConfig() {
       const fileCfg = window.MN_CLOUD_CONFIG || {};
-      const lsUrl = localStorage.getItem('mn_runtime_supa_url') || '';
-      const lsKey = localStorage.getItem('mn_runtime_supa_key') || '';
-      const url = (fileCfg.SUPABASE_URL && !fileCfg.SUPABASE_URL.includes('PASTE_YOUR')) ? fileCfg.SUPABASE_URL : lsUrl;
-      const key = (fileCfg.SUPABASE_ANON_KEY && !fileCfg.SUPABASE_ANON_KEY.includes('PASTE_YOUR')) ? fileCfg.SUPABASE_ANON_KEY : lsKey;
-      return { url: url.trim(), key: key.trim() };
+      const lsUrl = cleanCfgVal(localStorage.getItem('mn_runtime_supa_url') || '');
+      const lsKey = cleanCfgVal(localStorage.getItem('mn_runtime_supa_key') || '');
+      const fUrl = cleanCfgVal(fileCfg.SUPABASE_URL || '');
+      const fKey = cleanCfgVal(fileCfg.SUPABASE_ANON_KEY || '');
+      const validFileUrl = fUrl && !fUrl.includes('PASTE_YOUR') && !fUrl.includes('YOUR_PROJECT_ID');
+      const validFileKey = fKey && !fKey.includes('PASTE_YOUR') && !fKey.includes('YOUR_ANON');
+      const url = validFileUrl ? fUrl : lsUrl;
+      const key = validFileKey ? fKey : lsKey;
+      return { url, key };
     }
     function initSupabaseClient() {
       const { url, key } = getEffectiveCloudConfig();
-      if (url && key && window.supabase) {
+      if (url && key && url.startsWith('https://') && url.includes('.supabase.co') && window.supabase) {
         supa = window.supabase.createClient(url, key, {
           auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
         });
         document.getElementById('configWarningBanner').style.display = 'none';
+        document.getElementById('cloudConfigBox').style.display = 'none';
         return true;
       }
       supa = null;
@@ -1173,10 +1181,18 @@
       document.getElementById('cfgSupaKey').value = cfg.key;
     }
     function saveRuntimeCloudConfig() {
-      const url = document.getElementById('cfgSupaUrl').value.trim();
-      const key = document.getElementById('cfgSupaKey').value.trim();
-      if (!url.startsWith('https://') || key.length < 20) {
-        showToast('Enter a valid Supabase Project URL and Anon Key');
+      const url = cleanCfgVal(document.getElementById('cfgSupaUrl').value);
+      const key = cleanCfgVal(document.getElementById('cfgSupaKey').value);
+      const errEl = document.getElementById('authError');
+      errEl.style.display = 'none';
+      if (!url.startsWith('https://') || !url.includes('.supabase.co')) {
+        errEl.textContent = 'Invalid Project URL! It must look like https://xxxxx.supabase.co (not the dashboard URL).';
+        errEl.style.display = 'block';
+        return;
+      }
+      if (key.length < 20 || key.includes('secret') || key.startsWith('sb_secret_')) {
+        errEl.textContent = 'Invalid Key! Paste the public anon / publishable key (never the secret/service_role key).';
+        errEl.style.display = 'block';
         return;
       }
       localStorage.setItem('mn_runtime_supa_url', url);
@@ -1186,11 +1202,14 @@
     }
 
     // ---------- AUTH HANDLERS ----------
+    function updateAuthBtnLabel() {
+      document.getElementById('authSubmitBtn').textContent = authMode === 'signin' ? '🔐 Sign In to Cloud Vault' : '✨ Create Private Cloud Account';
+    }
     function setAuthMode(mode) {
       authMode = mode;
       document.getElementById('authTabSignIn').classList.toggle('active', mode === 'signin');
       document.getElementById('authTabSignUp').classList.toggle('active', mode === 'signup');
-      document.getElementById('authSubmitBtn').textContent = mode === 'signin' ? '🔐 Sign In to Cloud Vault' : '✨ Create Private Cloud Account';
+      updateAuthBtnLabel();
       document.getElementById('authError').style.display = 'none';
       document.getElementById('authInfo').style.display = 'none';
     }
@@ -1200,7 +1219,7 @@
       const infoEl = document.getElementById('authInfo');
       errEl.style.display = 'none'; infoEl.style.display = 'none';
       if (!supa) {
-        errEl.textContent = 'Supabase is not connected yet. Open Cloud Config below and paste your URL & Anon Key.';
+        errEl.textContent = 'Supabase is not connected yet. Open Cloud Config below and paste your https://xxxxx.supabase.co URL & Anon/Publishable Key.';
         errEl.style.display = 'block';
         return;
       }
@@ -1222,16 +1241,24 @@
           if (data.session && data.user) {
             await onUserAuthenticated(data.user);
           } else {
-            infoEl.textContent = '✅ Account created! Check your Gmail inbox and click the confirmation link, then Sign In.';
+            infoEl.textContent = '✅ Account created! Check your Gmail inbox (or confirm in Supabase -> Authentication -> Users), then Sign In.';
             infoEl.style.display = 'block';
           }
         }
       } catch (err) {
-        errEl.textContent = err.message || 'Authentication failed. Check email/password or network.';
+        let msg = err?.message || 'Authentication failed. Check email/password or network.';
+        if (/invalid login credentials/i.test(msg)) {
+          msg = 'Invalid login credentials — Wrong email/password, OR this account is not created yet. Tap "Create Account" or add the user in Supabase -> Authentication -> Users with Auto Confirm ON.';
+        } else if (/email not confirmed/i.test(msg)) {
+          msg = 'Email not confirmed yet! Check your Gmail inbox/Spam, OR open Supabase -> Authentication -> Users and confirm your email.';
+        } else if (/failed to fetch|load failed|network/i.test(msg)) {
+          msg = 'Network / URL error — Check that your Supabase Project URL ends with .supabase.co and your internet is active.';
+        }
+        errEl.textContent = '⚠️ ' + msg;
         errEl.style.display = 'block';
       } finally {
         btn.disabled = false;
-        setAuthMode(authMode);
+        updateAuthBtnLabel();
       }
     }
     async function handleForgotPassword() {
