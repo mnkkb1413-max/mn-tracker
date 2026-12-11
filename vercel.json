@@ -1,0 +1,29 @@
+{
+  "cleanUrls": false,
+  "headers": [
+    {
+      "source": "/(sw.js|config.js|manifest.json)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!icons/|manifest\\.json|sw\\.js|config\\.js|favicon\\.svg).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

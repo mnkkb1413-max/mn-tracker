@@ -1,0 +1,30 @@
+{
+  "name": "MN TRACKER \u2014 Personal Finance, Trading & Driver OS",
+  "short_name": "MN TRACKER",
+  "description": "Cloud-synced iOS & Desktop PWA for Daily Expenses, Driver Duty/OT, Parking Receipts, Trading, Gold Loans, EMIs & India Remittances.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3EFE7",
+  "theme_color": "#141520",
+  "categories": [
+    "finance",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
