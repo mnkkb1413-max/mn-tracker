@@ -5,6 +5,6 @@
 // Your database is locked with Row-Level Security (RLS) to your email only.
 // =========================================================================
 window.MN_CLOUD_CONFIG = {
-  SUPABASE_URL: "https://surdzonvryazndlrjpde.supabase.co/rest/v1/",
+  SUPABASE_URL: "https://surdzonvryazndlrjpde.supabase.co
   SUPABASE_ANON_KEY: "sb_publishable_yIRzG38jFvJMDhmxYeyjsQ_i1o1vtYX"
 };
