@@ -862,6 +862,7 @@
       <button class="pin-key tactile-btn" onclick="pinPress('0')">0</button>
       <button class="pin-key tactile-btn !text-lg" onclick="pinBackspace()">⌫</button>
     </div>
+    <button type="button" onclick="resetPinAndSignOut()" class="mt-6 text-xs font-semibold text-slate-400 hover:text-emerald-400 underline">Forgot PIN? Reset via Email Login</button>
   </div>
 
   <!-- CLOUD AUTH GATE (SCULPTED PORCELAIN + WEDGE-GLASS SWITCHABLE) -->
@@ -1926,12 +1927,14 @@
       document.getElementById('auth-screen').classList.add('show');
     }
 
-    // 4-Digit Salted Privacy PIN
-    async function hashPin(pin) {
-      const data = new TextEncoder().encode(`MN_V4_PIN_${currentUser?.id || 'local'}:${pin}`);
+    // 4-Digit Salted Privacy PIN (Backward-Compatible with v3 & v4 Salts)
+    async function hashPinWithPrefix(prefix, pin) {
+      const data = new TextEncoder().encode(`${prefix}${currentUser?.id || 'local'}:${pin}`);
       const buf = await crypto.subtle.digest('SHA-256', data);
       return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2,'0')).join('');
     }
+    async function hashPin(pin) { return hashPinWithPrefix('MN_V4_PIN_', pin); }
+    async function hashPinLegacyV3(pin) { return hashPinWithPrefix('MN_TRACKER_SALT_v3_', pin); }
     function pinStorageKey() { return `mn_pin_hash_${currentUser?.id || 'local'}`; }
     function checkPinLockOnLaunch() {
       if (localStorage.getItem(pinStorageKey())) {
@@ -1946,7 +1949,13 @@
       if (pinBuffer.length >= 4) return;
       pinBuffer += digit; updatePinDots();
       if (pinBuffer.length === 4) {
-        if ((await hashPin(pinBuffer)) === localStorage.getItem(pinStorageKey())) {
+        const stored = localStorage.getItem(pinStorageKey());
+        const v4Hash = await hashPin(pinBuffer);
+        const v3Hash = await hashPinLegacyV3(pinBuffer);
+        if (v4Hash === stored || v3Hash === stored) {
+          if (v3Hash === stored && v4Hash !== stored) {
+            localStorage.setItem(pinStorageKey(), v4Hash);
+          }
           playChime(); document.getElementById('pin-overlay').classList.remove('show'); pinBuffer = '';
         } else {
           const dots = document.getElementById('pin-dots');
@@ -1956,6 +1965,12 @@
       }
     }
     function pinBackspace() { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); }
+    async function resetPinAndSignOut() {
+      if (!confirm('Reset Privacy PIN and sign in again with your Email & Password? (Your cloud data stays 100% safe.)')) return;
+      localStorage.removeItem(pinStorageKey());
+      await signOutUser();
+      setAuthMsg('PIN cleared — sign in with your Email & Password.', false);
+    }
 
     // iOS Install Hint & Service Worker Update
     function checkIosInstallHint() {
