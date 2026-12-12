@@ -1,23 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="porcelain">
+<html lang="en" data-theme="ios-glass">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MN TRACKER" />
-  <meta name="theme-color" id="meta-theme-color" content="#efece5" />
+  <meta name="theme-color" id="meta-theme-color" content="#e9eef7" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.json" />
   <title>MN TRACKER — Cloud Finance • Payroll • Trading • Liability OS</title>
 
-  <!-- Zero-FOUC Pre-Hydration Theme Script -->
+  <!-- Zero-FOUC Pre-Hydration Theme Script (One-Time Upgrade to iOS Liquid Glass) -->
   <script>
     (function(){
       try {
-        var t = localStorage.getItem('mn_theme_pref') || 'porcelain';
+        if (!localStorage.getItem('mn_v5_ios_glass_migrated')) {
+          localStorage.setItem('mn_v5_ios_glass_migrated', '1');
+          localStorage.setItem('mn_theme_pref', 'ios-glass');
+        }
+        var t = localStorage.getItem('mn_theme_pref') || 'ios-glass';
         document.documentElement.setAttribute('data-theme', t);
       } catch(e){}
     })();
@@ -431,6 +435,201 @@
     }
     .porc-msg.is-err { color: var(--porc-err, #E11D48); }
 
+
+    /* =========================================================================
+       1D. APPLE iOS 26 LIQUID GLASS SYSTEM (LIGHT & DARK — TRUE NEUTRAL GLASS)
+       ========================================================================= */
+    [data-theme="ios-glass"] {
+      --canvas: #e9eef7;
+      --dot-color: transparent;
+      --glass-bg: rgba(255, 255, 255, 0.48);
+      --glass-bg-strong: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.76);
+      --glass-edge: rgba(255, 255, 255, 0.96);
+      --glass-shadow:
+        0 2px 0 0 rgba(255, 255, 255, 0.88) inset,
+        0 -1px 0 0 rgba(15, 23, 42, 0.06) inset,
+        0 10px 34px -8px rgba(15, 23, 42, 0.12);
+      --well-bg: rgba(255, 255, 255, 0.34);
+      --well-shadow:
+        0 1.5px 0 0 rgba(255, 255, 255, 0.78) inset,
+        inset 0 2px 6px rgba(15, 23, 42, 0.055);
+      --sidebar-bg: rgba(255, 255, 255, 0.46);
+      --sheet-bg: rgba(250, 252, 255, 0.82);
+      --ink-1: rgba(15, 23, 42, 0.94);
+      --ink-2: rgba(30, 41, 59, 0.74);
+      --ink-3: rgba(51, 65, 85, 0.62);
+      --divider: rgba(15, 23, 42, 0.08);
+      --cobalt-a: #007AFF; --cobalt-b: #389BFF;
+      --emerald-a: #059669; --emerald-b: #10B981;
+      --amber-a: #D97706; --amber-b: #F59E0B;
+      --coral-a: #F97316; --coral-b: #FB7185;
+      --rose-a: #E11D48; --rose-b: #FB7185;
+      --violet-a: #6366F1; --violet-b: #8B5CF6;
+      --obsidian-a: #0F172A; --obsidian-b: #1E293B;
+      --blob-1: #60A5FA; --blob-2: #34D399; --blob-3: #A78BFA; --blob-4: #FB923C;
+      --blob-opacity: 0.46;
+      --blur: 28px;
+      --porc-pip: #007AFF;
+      --porc-pip-ring: rgba(0, 122, 255, 0.2);
+      --porc-thumb-bg: rgba(255, 255, 255, 0.88);
+      --porc-thumb-sh: 0 2px 10px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --porc-cap-bg: rgba(255, 255, 255, 0.78);
+      --porc-cap-sh: 0 4px 14px rgba(15, 23, 42, 0.12), inset 0 1px 0 #fff;
+      --porc-detent-off: rgba(15, 23, 42, 0.2);
+      --porc-btn-bg: linear-gradient(135deg, #007AFF, #3498FF);
+      --porc-btn-border: rgba(255, 255, 255, 0.45);
+      --porc-btn-sh: 0 10px 24px -6px rgba(0, 122, 255, 0.45), inset 0 1.5px 0 rgba(255, 255, 255, 0.42);
+      --porc-btn-press: inset 0 2px 6px rgba(15, 23, 42, 0.22);
+      --porc-err: #DC2626;
+    }
+
+    [data-theme="ios-glass-dark"] {
+      --canvas: #080c15;
+      --dot-color: transparent;
+      --glass-bg: rgba(255, 255, 255, 0.085);
+      --glass-bg-strong: rgba(255, 255, 255, 0.14);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --glass-edge: rgba(255, 255, 255, 0.28);
+      --glass-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.24) inset,
+        0 -1px 0 0 rgba(0, 0, 0, 0.25) inset,
+        0 14px 40px rgba(0, 0, 0, 0.42);
+      --well-bg: rgba(255, 255, 255, 0.06);
+      --well-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.12) inset,
+        inset 0 2px 8px rgba(0, 0, 0, 0.36);
+      --sidebar-bg: rgba(15, 20, 34, 0.55);
+      --sheet-bg: rgba(16, 22, 36, 0.84);
+      --ink-1: rgba(248, 250, 252, 0.96);
+      --ink-2: rgba(226, 232, 240, 0.72);
+      --ink-3: rgba(148, 163, 184, 0.72);
+      --divider: rgba(255, 255, 255, 0.10);
+      --cobalt-a: #0A84FF; --cobalt-b: #409CFF;
+      --emerald-a: #10B981; --emerald-b: #34D399;
+      --amber-a: #F59E0B; --amber-b: #FBBF24;
+      --coral-a: #F97316; --coral-b: #FB7185;
+      --rose-a: #F43F5E; --rose-b: #FB7185;
+      --violet-a: #7C3AED; --violet-b: #A78BFA;
+      --obsidian-a: rgba(15, 23, 42, 0.76); --obsidian-b: rgba(30, 41, 59, 0.62);
+      --blob-1: #2563EB; --blob-2: #10B981; --blob-3: #F59E0B; --blob-4: #7C3AED;
+      --blob-opacity: 0.34;
+      --blur: 26px;
+      --porc-pip: #34D399;
+      --porc-pip-ring: rgba(52, 211, 153, 0.24);
+      --porc-thumb-bg: rgba(255, 255, 255, 0.16);
+      --porc-thumb-sh: 0 2px 10px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      --porc-cap-bg: rgba(255, 255, 255, 0.12);
+      --porc-cap-sh: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      --porc-detent-off: rgba(255, 255, 255, 0.20);
+      --porc-btn-bg: linear-gradient(135deg, #0A84FF, #38BDF8);
+      --porc-btn-border: rgba(255, 255, 255, 0.28);
+      --porc-btn-sh: 0 10px 26px -6px rgba(10, 132, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      --porc-btn-press: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+      --porc-err: #FB7185;
+    }
+
+    /* Apple iOS 26 Liquid Glass Surface & Lens Refraction Polish */
+    [data-theme="ios-glass"] body,
+    [data-theme="ios-glass"] .porcelain-bg {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.85), transparent 55%),
+        linear-gradient(165deg, #eef2fa 0%, #e4ecf7 50%, #ece7f5 100%) !important;
+    }
+    [data-theme="ios-glass-dark"] body,
+    [data-theme="ios-glass-dark"] .porcelain-bg {
+      background:
+        radial-gradient(circle at 20% 10%, rgba(56, 189, 248, 0.14), transparent 50%),
+        linear-gradient(165deg, #080c15 0%, #0d1323 55%, #090d16 100%) !important;
+    }
+    [data-theme="ios-glass"] .wedge-card,
+    [data-theme="ios-glass-dark"] .wedge-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--blur)) saturate(210%);
+      -webkit-backdrop-filter: blur(var(--blur)) saturate(210%);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: var(--glass-shadow);
+    }
+    [data-theme="ios-glass"] .wedge-card::before,
+    [data-theme="ios-glass-dark"] .wedge-card::before {
+      content: "";
+      position: absolute; inset: 0; width: auto; height: auto;
+      border-radius: inherit; padding: 1px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.12) 45%, rgba(255,255,255,0.02) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: destination-out; mask-composite: exclude;
+      pointer-events: none;
+    }
+    [data-theme="ios-glass-dark"] .wedge-card::before {
+      background: linear-gradient(145deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.08) 42%, rgba(255,255,255,0) 100%);
+    }
+    [data-theme="ios-glass"] .wedge-obsidian,
+    [data-theme="ios-glass-dark"] .wedge-obsidian {
+      border-radius: 26px;
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      box-shadow: 0 1.5px 0 0 rgba(255, 255, 255, 0.24) inset, 0 18px 42px -12px rgba(10, 15, 30, 0.48);
+    }
+    [data-theme="ios-glass"] .clay-well,
+    [data-theme="ios-glass-dark"] .clay-well {
+      background: var(--well-bg);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--well-shadow);
+      border-radius: 18px;
+    }
+    [data-theme="ios-glass"] .clay-input,
+    [data-theme="ios-glass-dark"] .clay-input {
+      background: var(--well-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--well-shadow);
+      border-radius: 14px;
+    }
+    [data-theme="ios-glass"] .mobile-bottom-nav {
+      background: rgba(255, 255, 255, 0.58) !important;
+      backdrop-filter: blur(34px) saturate(225%) !important;
+      -webkit-backdrop-filter: blur(34px) saturate(225%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.84) !important;
+      border-radius: 30px !important;
+      box-shadow:
+        0 2px 0 0 rgba(255, 255, 255, 0.92) inset,
+        0 14px 36px -6px rgba(15, 23, 42, 0.18) !important;
+    }
+    [data-theme="ios-glass-dark"] .mobile-bottom-nav {
+      background: rgba(20, 26, 42, 0.62) !important;
+      backdrop-filter: blur(34px) saturate(210%) !important;
+      -webkit-backdrop-filter: blur(34px) saturate(210%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      border-radius: 30px !important;
+      box-shadow:
+        0 1.5px 0 0 rgba(255, 255, 255, 0.24) inset,
+        0 16px 40px rgba(0, 0, 0, 0.55) !important;
+    }
+    [data-theme="ios-glass"] .porc-submit,
+    [data-theme="ios-glass-dark"] .porc-submit { color: #ffffff; }
+    [data-theme="ios-glass-dark"] select option { background: #101726; color: #F8FAFC; }
+    [data-theme="ios-glass"] .porc-groove button[aria-pressed="true"] { color: #0F172A; }
+    [data-theme="ios-glass-dark"] .porc-groove button[aria-pressed="true"] { color: #FFFFFF; }
+
+    /* Accessibility Fallback for Reduced Transparency / No Backdrop-Filter */
+    @supports not (backdrop-filter: blur(1px)) {
+      [data-theme="ios-glass"] .wedge-card,
+      [data-theme="ios-glass"] .mobile-bottom-nav { background: rgba(255, 255, 255, 0.94); }
+      [data-theme="ios-glass-dark"] .wedge-card,
+      [data-theme="ios-glass-dark"] .mobile-bottom-nav { background: rgba(15, 23, 42, 0.94); }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      [data-theme="ios-glass"] .wedge-card,
+      [data-theme="ios-glass"] .mobile-bottom-nav { background: rgba(255, 255, 255, 0.96); backdrop-filter: none; }
+      [data-theme="ios-glass-dark"] .wedge-card,
+      [data-theme="ios-glass-dark"] .mobile-bottom-nav { background: rgba(15, 23, 42, 0.96); backdrop-filter: none; }
+    }
+
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
@@ -640,7 +839,7 @@
 
     /* Celebration Toast + 18 Confetti Particles */
     #celebration-toast {
-      position: fixed; top: 16px; left: 50%;
+      position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); left: 50%;
       transform: translate(-50%, -140%); z-index: 140;
       transition: transform 0.4s var(--spring), opacity 0.25s ease;
       opacity: 0; pointer-events: none;
@@ -786,9 +985,39 @@
     @keyframes pinShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)} 75%{transform:translateX(10px)} }
     .pin-shake { animation: pinShake 0.34s ease; }
 
-    /* iOS Safe Area Top Padding */
-    .mobile-header { padding-top: max(6px, env(safe-area-inset-top)); }
-    .mobile-bottom-nav { bottom: max(10px, env(safe-area-inset-bottom)); }
+    /* iOS Dynamic Island, Notch & Home Indicator Safe Areas (Tailwind-CDN override-proof) */
+    .ios-status-scrim {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: env(safe-area-inset-top, 0px);
+      z-index: 55; pointer-events: none;
+      background: linear-gradient(180deg, var(--canvas) 45%, transparent 100%);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    body.iphone-preview .ios-status-scrim { display: none !important; }
+
+    @media (max-width: 959px) {
+      .main-workspace {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 14px) !important;
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 118px) !important;
+        padding-left: max(14px, env(safe-area-inset-left, 0px)) !important;
+        padding-right: max(14px, env(safe-area-inset-right, 0px)) !important;
+      }
+      .mobile-header {
+        padding-top: 2px !important;
+        margin-bottom: 16px !important;
+      }
+      .mobile-bottom-nav {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
+        left: max(10px, env(safe-area-inset-left, 0px)) !important;
+        right: max(10px, env(safe-area-inset-right, 0px)) !important;
+      }
+    }
+    body.iphone-preview .mobile-bottom-nav { left: 10px !important; right: 10px !important; bottom: 12px !important; }
+    #lightbox {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 16px) !important;
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px) !important;
+    }
+    button, .tactile-btn { touch-action: manipulation; -webkit-touch-callout: none; }
     .app-root.auth-hidden { display: none !important; }
 
     @media (prefers-reduced-motion: reduce) {
@@ -797,6 +1026,7 @@
   </style>
 </head>
 <body class="porcelain-bg">
+  <div class="ios-status-scrim" aria-hidden="true"></div>
 
   <!-- Ambient Chromatic Aura Blobs -->
   <div class="aura-layer" aria-hidden="true">
@@ -925,7 +1155,7 @@
 
       <div class="flex items-center justify-between gap-2 mt-4">
         <button type="button" onclick="handleForgotPassword()" class="clay-well tactile-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold text-sub">Forgot?</button>
-        <button type="button" onclick="toggleStyleFamily()" class="clay-well tactile-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold text-sub"><span class="style-switch-lbl">🏛️ Porcelain</span></button>
+        <button type="button" onclick="toggleStyleFamily()" class="clay-well tactile-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold text-sub"><span class="style-switch-lbl">🫧 iOS Glass</span></button>
         <button type="button" onclick="toggleCloudConfigBox()" class="clay-well tactile-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold text-sub">⚙️ Config</button>
       </div>
 
@@ -999,7 +1229,7 @@
 
         <div class="flex items-center gap-2">
           <button onclick="manualCloudSync()" class="sync-badge wedge-card tactile-btn px-3 py-1.5 rounded-full text-xs font-extrabold text-emerald-600" title="Tap to force cloud sync">☁️ Synced</button>
-          <button onclick="toggleStyleFamily()" class="wedge-card tactile-btn px-3 py-1.5 rounded-full text-xs font-bold" title="Switch Porcelain / Wedge-Glass"><span class="style-switch-lbl">🏛️ Porcelain</span></button>
+          <button onclick="toggleStyleFamily()" class="wedge-card tactile-btn px-3 py-1.5 rounded-full text-xs font-bold" title="Switch Porcelain / Wedge-Glass"><span class="style-switch-lbl">🫧 iOS Glass</span></button>
           <button onclick="cycleTheme()" class="wedge-card tactile-btn px-3 py-1.5 rounded-full text-xs font-bold" title="Cycle All 5 Themes">🎨 <span class="theme-name-lbl">Porcelain</span></button>
           <button onclick="openPDFStudio()" class="clay-cobalt tactile-btn px-3.5 py-1.5 rounded-full text-xs font-bold">📄 PDF Studio</button>
           <button onclick="toggleSound()" class="sound-btn wedge-card tactile-btn w-9 h-9 rounded-full flex items-center justify-center text-sm" title="Sound ON/OFF">🔊</button>
@@ -1014,28 +1244,27 @@
       </div>
 
       <!-- MOBILE HEADER (< 960px or iPhone Preview) -->
-      <header class="mobile-header items-center justify-between gap-2 mb-4 pt-1">
-        <div class="flex items-center gap-2 min-w-0">
+      <header class="mobile-header items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
           <div id="mobile-logo" class="w-9 h-9 flex-shrink-0 tactile-btn" onclick="setTab('overview')"></div>
           <div class="min-w-0">
-            <div class="font-display font-extrabold text-sm tracking-tight shimmer-text truncate">MN TRACKER</div>
-            <div class="flex items-center gap-1 text-[10px] font-bold text-muted">
+            <div class="font-display font-extrabold text-sm tracking-tight shimmer-text truncate leading-tight">MN TRACKER</div>
+            <div class="flex items-center gap-0.5 text-[10px] font-bold text-muted mt-0.5">
               <button onclick="shiftSelectedMonth(-1)" class="px-1">‹</button>
               <span class="month-label-text tabular">Dec 2026</span>
               <button onclick="shiftSelectedMonth(1)" class="px-1">›</button>
             </div>
           </div>
         </div>
-        <div class="flex items-center gap-1.5">
-          <button onclick="manualCloudSync()" class="sync-badge wedge-card tactile-btn px-2 py-1 rounded-full text-[10px] font-extrabold text-emerald-600" title="Cloud Sync">☁️</button>
-          <button onclick="toggleStyleFamily()" class="wedge-card tactile-btn w-8 h-8 rounded-full flex items-center justify-center text-xs" title="Switch Porcelain / Wedge"><span class="style-switch-ico">🏛️</span></button>
-          <button onclick="cycleTheme()" class="wedge-card tactile-btn w-8 h-8 rounded-full flex items-center justify-center text-xs" title="Cycle 5 Themes">🎨</button>
-          <button onclick="openPDFStudio()" class="clay-cobalt tactile-btn px-2.5 py-1.5 rounded-full text-[11px] font-bold">📄 PDF</button>
-          <button onclick="openRemindersDrawer()" class="wedge-card tactile-btn relative w-8 h-8 rounded-full flex items-center justify-center text-xs">
+        <div class="flex items-center gap-1 flex-shrink-0">
+          <button onclick="manualCloudSync()" class="sync-badge wedge-card tactile-btn w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold text-emerald-600" title="Cloud Sync">☁️</button>
+          <button onclick="toggleStyleFamily()" class="wedge-card tactile-btn w-8 h-8 rounded-full flex items-center justify-center text-xs" title="Switch Porcelain / Wedge"><span class="style-switch-ico">🫧</span></button>
+          <button onclick="openPDFStudio()" class="clay-cobalt tactile-btn w-8 h-8 rounded-full flex items-center justify-center text-xs" title="PDF Studio">📄</button>
+          <button onclick="openRemindersDrawer()" class="wedge-card tactile-btn relative w-8 h-8 rounded-full flex items-center justify-center text-xs" title="Reminders">
             <span>🔔</span>
             <span class="notif-badge hidden absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-extrabold flex items-center justify-center">0</span>
           </button>
-          <button onclick="openSettings()" class="wedge-card tactile-btn w-8 h-8 rounded-full flex items-center justify-center text-xs">⚙️</button>
+          <button onclick="openSettings()" class="wedge-card tactile-btn w-8 h-8 rounded-full flex items-center justify-center text-xs" title="Settings">⚙️</button>
           <button onclick="openAvatarPicker()" class="profile-avatar-btn tactile-btn w-8 h-8 rounded-full overflow-hidden border-2 border-white shadow-md"></button>
         </div>
       </header>
@@ -1057,7 +1286,7 @@
     </main>
 
     <!-- MOBILE FLOATING FROSTED WEDGE BOTTOM TAB BAR WITH CENTER ELEVATED "+" -->
-    <nav id="mobile-bottom-nav" class="mobile-bottom-nav wedge-card fixed left-2.5 right-2.5 bottom-3 z-40 items-center justify-between px-1.5 py-1.5 rounded-[26px]"></nav>
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav wedge-card fixed z-40 items-center justify-between px-1.5 py-1.5 rounded-[26px]"></nav>
   </div>
 
   <!-- UNIVERSAL BOTTOM SHEET / MODAL -->
@@ -1383,7 +1612,7 @@
         aedToInrRate: 23.45,
         homeInrMonthlyTarget: 65000,
         owner: { name: 'MN Owner', company: 'Al Noor Executive Transport LLC', carModel: 'Toyota Camry 2025', plateNo: 'DXB K 48219', standardHours: 10 },
-        payrollConfig: { fixedSalaryDay: 5, baseSalary: 5500, otRateAED: 25 },
+        payrollConfig: { fixedSalaryDay: 5, baseSalary: 5500, otRateAED: 25, otDelayMonths: 2, parkingDelayMonths: 2 },
         activeShift: null,
         uaeWallets: [
           { id:'uae_enbd', name:'Emirates NBD', type:'bank', last4:'4821', balance: 11420.50 },
@@ -1394,22 +1623,27 @@
           { id:'ind_sbi', name:'SBI (State Bank of India)', last4:'4821', balance: 184500, updated:'2026-12-10' },
           { id:'ind_fed', name:'Federal Bank',              last4:'7734', balance: 92400,  updated:'2026-12-09' },
         ],
-        // Monthly Salary, OT & Parking Payout Records (Dec 2026 Pending/Not Credited so user can test!)
+        // Monthly Salary, OT & Parking Payout Records (2-Month Delayed Cycle: Oct -> Dec, Nov -> Jan, Dec -> Feb)
         payouts: {
           '2026-12': {
             salary:  { received:false, amount:5500, date:'', walletId:'', note:'' },
-            ot:      { received:false, amount:null, date:'', walletId:'', note:'' },
-            parking: { received:false, amount:null, date:'', walletId:'', note:'' },
+            ot:      { received:false, amount:null, manualHours:null, manualAmount:null, date:'', walletId:'', note:'' },
+            parking: { received:false, amount:null, manualAmount:null, manualTickets:null, date:'', walletId:'', note:'' },
           },
           '2026-11': {
             salary:  { received:true, amount:5500, date:'2026-11-05', walletId:'uae_enbd', note:'WPS Transfer' },
-            ot:      { received:true, amount:550,  date:'2026-11-05', walletId:'uae_enbd', note:'22h OT' },
-            parking: { received:true, amount:310,  date:'2026-11-07', walletId:'uae_cash', note:'Cash from Accounts' },
+            ot:      { received:false, amount:null, manualHours:22, manualAmount:550, date:'', walletId:'', note:'Due Jan 2027' },
+            parking: { received:false, amount:null, manualAmount:245, manualTickets:14, date:'', walletId:'', note:'Due Jan 2027' },
           },
           '2026-10': {
             salary:  { received:true, amount:5500, date:'2026-10-04', walletId:'uae_enbd', note:'WPS Transfer' },
-            ot:      { received:true, amount:350,  date:'2026-10-04', walletId:'uae_enbd', note:'14h OT' },
-            parking: { received:true, amount:190,  date:'2026-10-04', walletId:'uae_cash', note:'Cash settled' },
+            ot:      { received:false, amount:null, manualHours:18, manualAmount:450, date:'', walletId:'', note:'Oct OT — Due Dec 2026' },
+            parking: { received:false, amount:null, manualAmount:190, manualTickets:11, date:'', walletId:'', note:'Oct Parking — Due Dec 2026' },
+          },
+          '2026-09': {
+            salary:  { received:true, amount:5500, date:'2026-09-05', walletId:'uae_enbd', note:'WPS Transfer' },
+            ot:      { received:true, amount:400, manualHours:16, manualAmount:400, date:'2026-11-05', walletId:'uae_enbd', note:'Sep OT paid in Nov' },
+            parking: { received:true, amount:165, manualAmount:165, manualTickets:9, date:'2026-11-07', walletId:'uae_cash', note:'Sep Parking paid in Nov' },
           },
         },
         transactions: [
@@ -1479,7 +1713,7 @@
       return {
         schemaVersion: SCHEMA_VERSION,
         updatedAt: new Date().toISOString(),
-        theme: localStorage.getItem('mn_theme_pref') || 'porcelain',
+        theme: localStorage.getItem('mn_theme_pref') || 'ios-glass',
         soundOn: true,
         avatarType: 'preset', avatarPreset: 'av1', avatarPhoto: '',
         selectedMonth: ym,
@@ -1487,7 +1721,7 @@
         aedToInrRate: 23.45,
         homeInrMonthlyTarget: 65000,
         owner: { name: 'Mohamed Noufal', company: '', carModel: 'Company Car', plateNo: '', standardHours: 10 },
-        payrollConfig: { fixedSalaryDay: 5, baseSalary: 5500, otRateAED: 25 },
+        payrollConfig: { fixedSalaryDay: 5, baseSalary: 5500, otRateAED: 25, otDelayMonths: 2, parkingDelayMonths: 2 },
         activeShift: null,
         uaeWallets: [
           { id:'uae_enbd', name:'Emirates NBD', type:'bank', last4:'4821', balance: 0 },
@@ -1840,7 +2074,7 @@
       document.getElementById('app-root').classList.remove('auth-hidden');
       const sbEmail = document.getElementById('sidebar-user-email');
       if (sbEmail) sbEmail.textContent = emailLabel || 'Cloud Sync Active';
-      applyTheme(state.theme || localStorage.getItem('mn_theme_pref') || 'porcelain', false);
+      applyTheme(localStorage.getItem('mn_theme_pref') || state.theme || 'ios-glass', false);
       document.querySelectorAll('.sound-btn').forEach((b) => b.textContent = state.soundOn ? '🔊' : '🔇');
       checkIosInstallHint();
       renderAll();
@@ -1860,7 +2094,7 @@
             await pushCloudStateNow();
           } else {
             state = remote;
-            applyTheme(state.theme || 'chromatic', false);
+            const prefT = localStorage.getItem('mn_theme_pref'); applyTheme(prefT || state.theme || 'ios-glass', false);
             localStorage.setItem(userCacheKey(currentUser.id), JSON.stringify(state));
             renderAll();
           }
@@ -2022,34 +2256,109 @@
     function updateUae(id, d) { const w = state.uaeWallets.find((x) => x.id === id); if (w) w.balance = Number((w.balance + d).toFixed(2)); }
     function updateInd(id, d) { const b = state.indiaBanks.find((x) => x.id === id); if (b) { b.balance = Math.round(b.balance + d); b.updated = TODAY_STR; } }
 
+    function getOtDelay() {
+      const v = state.payrollConfig?.otDelayMonths;
+      return (v === undefined || v === null || isNaN(Number(v))) ? 2 : Math.max(0, Number(v));
+    }
+    function getParkingDelay() {
+      const v = state.payrollConfig?.parkingDelayMonths;
+      return (v === undefined || v === null || isNaN(Number(v))) ? 2 : Math.max(0, Number(v));
+    }
+
     function ensurePayoutMonth(ym) {
       if (!state.payouts[ym]) {
         state.payouts[ym] = {
           salary:  { received:false, amount:state.payrollConfig.baseSalary, date:'', walletId:'', note:'' },
-          ot:      { received:false, amount:null, date:'', walletId:'', note:'' },
-          parking: { received:false, amount:null, date:'', walletId:'', note:'' },
+          ot:      { received:false, amount:null, manualHours:null, manualAmount:null, date:'', walletId:'', note:'' },
+          parking: { received:false, amount:null, manualAmount:null, manualTickets:null, date:'', walletId:'', note:'' },
         };
+      } else {
+        if (!state.payouts[ym].salary) state.payouts[ym].salary = { received:false, amount:state.payrollConfig.baseSalary, date:'', walletId:'', note:'' };
+        if (!state.payouts[ym].ot) state.payouts[ym].ot = { received:false, amount:null, manualHours:null, manualAmount:null, date:'', walletId:'', note:'' };
+        if (!state.payouts[ym].parking) state.payouts[ym].parking = { received:false, amount:null, manualAmount:null, manualTickets:null, date:'', walletId:'', note:'' };
       }
       return state.payouts[ym];
     }
 
-    function getPayoutNumbers(ym) {
-      const p = ensurePayoutMonth(ym);
-      const otHrs = state.shifts.filter((s) => s.date.startsWith(ym)).reduce((a, s) => a + s.otHrs, 0);
-      const calcOT = Math.round(otHrs * state.payrollConfig.otRateAED);
-      const monthPark = state.parking.filter((x) => x.date.startsWith(ym) && x.paidFrom.includes('Claimable'));
-      const calcPark = monthPark.reduce((a, x) => a + x.amount, 0);
+    // Earned-month figures for a specific work month (e.g., Oct 2026) — includes manual previous-month history!
+    function getEarnedMonthData(earnedYm) {
+      const p = ensurePayoutMonth(earnedYm);
+      const shiftOtHrs = state.shifts.filter((s) => s.date.startsWith(earnedYm)).reduce((a, s) => a + Number(s.otHrs || 0), 0);
+      const hasManualOt = p.ot.manualAmount !== null && p.ot.manualAmount !== undefined;
+      const otHrs = (p.ot.manualHours !== null && p.ot.manualHours !== undefined) ? Number(p.ot.manualHours) : shiftOtHrs;
+      const calcOT = Math.round(otHrs * Number(state.payrollConfig.otRateAED || 25));
+      const otAmt = p.ot.received && p.ot.amount !== null && p.ot.amount !== undefined
+        ? Number(p.ot.amount)
+        : hasManualOt ? Number(p.ot.manualAmount) : calcOT;
+
+      const monthPark = state.parking.filter((x) => x.date.startsWith(earnedYm) && x.paidFrom.includes('Claimable'));
+      const loggedParkAmt = monthPark.reduce((a, x) => a + Number(x.amount || 0), 0);
+      const hasManualPark = p.parking.manualAmount !== null && p.parking.manualAmount !== undefined;
+      const parkAmt = p.parking.received && p.parking.amount !== null && p.parking.amount !== undefined
+        ? Number(p.parking.amount)
+        : hasManualPark ? Number(p.parking.manualAmount) : loggedParkAmt;
+      const parkTotal = (p.parking.manualTickets !== null && p.parking.manualTickets !== undefined) ? Number(p.parking.manualTickets) : monthPark.length;
       const parkRcptCount = monthPark.filter((x) => x.photoId && receiptCache[x.photoId]).length;
 
       const salAmt = p.salary.amount ?? state.payrollConfig.baseSalary;
-      const otAmt = p.ot.amount !== null ? p.ot.amount : calcOT;
-      const parkAmt = p.parking.amount !== null ? p.parking.amount : calcPark;
-
-      // Salary due date for ym
-      const [y, m] = ym.split('-').map(Number);
+      const [y, m] = earnedYm.split('-').map(Number);
       const dueDate = new Date(y, m - 1, state.payrollConfig.fixedSalaryDay);
       const daysLate = Math.floor((TODAY - dueDate) / 86400000);
-      return { p, otHrs, salAmt, otAmt, parkAmt, parkTotal: monthPark.length, parkRcptCount, daysLate };
+
+      const otDueYm = shiftMonth(earnedYm, getOtDelay());
+      const parkDueYm = shiftMonth(earnedYm, getParkingDelay());
+
+      return {
+        earnedYm, p,
+        salAmt, daysLate,
+        shiftOtHrs, otHrs, otAmt, hasManualOt, otDueYm,
+        parkAmt, parkTotal, parkRcptCount, hasManualPark, parkDueYm,
+      };
+    }
+
+    // Payout-month view (e.g., Dec 2026 receives: Dec Salary + Oct OT + Oct Parking when delay = 2 months)
+    function getPayoutNumbers(payoutYm) {
+      const cur = getEarnedMonthData(payoutYm);
+      const otDelay = getOtDelay();
+      const parkDelay = getParkingDelay();
+      const otSourceYm = shiftMonth(payoutYm, -otDelay);
+      const parkSourceYm = shiftMonth(payoutYm, -parkDelay);
+      const otSrc = otSourceYm === payoutYm ? cur : getEarnedMonthData(otSourceYm);
+      const parkSrc = parkSourceYm === payoutYm ? cur : getEarnedMonthData(parkSourceYm);
+
+      return {
+        payoutYm,
+        p: cur.p,
+        salAmt: cur.salAmt,
+        daysLate: cur.daysLate,
+        // OT payable in payoutYm (earned in otSourceYm)
+        otDelay,
+        otSourceYm,
+        otRec: otSrc.p.ot,
+        otHrs: otSrc.otHrs,
+        otAmt: otSrc.otAmt,
+        hasManualOt: otSrc.hasManualOt,
+        // Parking payable in payoutYm (earned in parkSourceYm)
+        parkDelay,
+        parkSourceYm,
+        parkRec: parkSrc.p.parking,
+        parkAmt: parkSrc.parkAmt,
+        parkTotal: parkSrc.parkTotal,
+        parkRcptCount: parkSrc.parkRcptCount,
+        hasManualPark: parkSrc.hasManualPark,
+      };
+    }
+
+    function getAllKnownPayoutMonths() {
+      const set = new Set([
+        state.selectedMonth,
+        shiftMonth(state.selectedMonth, -1),
+        shiftMonth(state.selectedMonth, -2),
+        ...Object.keys(state.payouts || {}),
+        ...state.shifts.map((s) => (s.date || '').slice(0, 7)).filter(Boolean),
+        ...state.parking.map((p) => (p.date || '').slice(0, 7)).filter(Boolean),
+      ]);
+      return Array.from(set).filter((k) => /^\d{4}-\d{2}$/.test(k)).sort().reverse();
     }
 
     function getEmiStatus(e) {
@@ -2073,7 +2382,13 @@
       const list = [];
       const pay = getPayoutNumbers(state.selectedMonth);
       if (!pay.p.salary.received && pay.daysLate >= 0) {
-        list.push({ urgent:true, icon:'⚠️', title:`Salary Not Credited (${pay.daysLate}d late)`, sub:`Expected ${fmtAED(pay.salAmt)} • OT & Parking Pending`, action:`dutySubTab='payroll'; setTab('duty');` });
+        list.push({ urgent:true, icon:'⚠️', title:`Salary Not Credited (${pay.daysLate}d late)`, sub:`Expected ${fmtAED(pay.salAmt)} • ${fmtMonthShort(pay.otSourceYm)} OT (${fmtAED(pay.otAmt)}) due now`, action:`dutySubTab='payroll'; setTab('duty');` });
+      }
+      if (!pay.otRec.received && pay.otAmt > 0) {
+        list.push({ urgent:false, icon:'⏱️', title:`${fmtMonthShort(pay.otSourceYm)} OT Due in ${fmtMonthShort(state.selectedMonth)}`, sub:`${pay.otHrs.toFixed(1)}h • ${fmtAED(pay.otAmt)} pending`, action:`dutySubTab='payroll'; setTab('duty');` });
+      }
+      if (!pay.parkRec.received && pay.parkAmt > 0) {
+        list.push({ urgent:false, icon:'🅿️', title:`${fmtMonthShort(pay.parkSourceYm)} Parking Due in ${fmtMonthShort(state.selectedMonth)}`, sub:`${fmtAED(pay.parkAmt)} claim pending`, action:`dutySubTab='payroll'; setTab('duty');` });
       }
       state.emis.forEach((e) => {
         const st = getEmiStatus(e);
@@ -2115,6 +2430,8 @@
           return { id:g.id, kind:'gold', title:`${g.bank} Renewal`, sub:`Exp ${g.expiryDate} • ${fmtINR(g.principal)}`, status: d < 0 ? 'overdue' : 'upcoming', days: Math.abs(d), btn:`liabSubTab='goldloans'; setTab('liability');` };
         }),
         { id:'pay_sal', kind:'pay', title:`Monthly Salary (${fmtMonthShort(ym)})`, sub:`Fixed ${state.payrollConfig.fixedSalaryDay}th • ${fmtAED(pay.salAmt)}`, status: pay.p.salary.received ? 'done' : (pay.daysLate >= 0 ? 'overdue' : 'upcoming'), days: Math.abs(pay.daysLate), btn:`openReceiveSheet('salary','${ym}')` },
+        ...(pay.otAmt > 0 || pay.otRec.received ? [{ id:'pay_ot', kind:'pay', title:`${fmtMonthShort(pay.otSourceYm)} OT Payout`, sub:`Earned ${fmtMonthShort(pay.otSourceYm)} ➔ Due ${fmtMonthShort(ym)} • ${fmtAED(pay.otAmt)}`, status: pay.otRec.received ? 'done' : (pay.daysLate >= 0 ? 'overdue' : 'upcoming'), days: Math.abs(pay.daysLate), btn:`openReceiveSheet('ot','${pay.otSourceYm}')` }] : []),
+        ...(pay.parkAmt > 0 || pay.parkRec.received ? [{ id:'pay_pk', kind:'pay', title:`${fmtMonthShort(pay.parkSourceYm)} Parking Claim`, sub:`Earned ${fmtMonthShort(pay.parkSourceYm)} ➔ Due ${fmtMonthShort(ym)} • ${fmtAED(pay.parkAmt)}`, status: pay.parkRec.received ? 'done' : (pay.daysLate >= 0 ? 'overdue' : 'upcoming'), days: Math.abs(pay.daysLate), btn:`openReceiveSheet('parking','${pay.parkSourceYm}')` }] : []),
       ];
       const doneCount = checklist.filter((c) => c.status === 'done').length;
       const donePct = Math.round((doneCount / Math.max(1, checklist.length)) * 100);
@@ -2152,7 +2469,7 @@
               <div class="w-10 h-10 rounded-2xl clay-coral flex items-center justify-center text-lg flex-shrink-0">⚠️</div>
               <div>
                 <div class="font-display font-extrabold text-sm text-rose-600">Salary Not Credited — ${pay.daysLate} Days Past Due!</div>
-                <div class="text-xs text-sub tabular">Expected ${fmtAED(pay.salAmt)} on ${state.payrollConfig.fixedSalaryDay}th • OT (${fmtAED(pay.otAmt)}) &amp; Parking (${fmtAED(pay.parkAmt)}) Pending</div>
+                <div class="text-xs text-sub tabular">Expected ${fmtAED(pay.salAmt)} on ${state.payrollConfig.fixedSalaryDay}th • ${fmtMonthShort(pay.otSourceYm)} OT (${fmtAED(pay.otAmt)}) &amp; Parking (${fmtAED(pay.parkAmt)}) due now</div>
               </div>
             </div>
             <button onclick="openReceiveSheet('salary','${ym}')" class="clay-emerald tactile-btn px-4 py-2 rounded-2xl text-xs font-extrabold flex-shrink-0">✅ Receive Now</button>
@@ -2262,7 +2579,7 @@
           <div onclick="setTab('duty')" class="wedge-card wedge-hover tactile-btn p-4">
             <div class="text-[11px] font-extrabold uppercase text-amber-600">🚗 Driver Duty &amp; OT</div>
             <div class="tabular font-extrabold text-xl mt-1">${totOT.toFixed(1)}h OT</div>
-            <div class="text-xs text-muted tabular mt-0.5">Pending Parking: ${fmtAED(pay.parkAmt)}</div>
+            <div class="text-xs text-muted tabular mt-0.5">Due now (${fmtMonthShort(pay.otSourceYm)}): OT ${fmtAED(pay.otAmt)} • Park ${fmtAED(pay.parkAmt)}</div>
           </div>
           <div onclick="setTab('ledger')" class="wedge-card wedge-hover tactile-btn p-4">
             <div class="text-[11px] font-extrabold uppercase text-blue-600">💸 Monthly Cash Flow</div>
@@ -2354,35 +2671,45 @@
 
       if (dutySubTab === 'payroll') {
         const pay = getPayoutNumbers(ym);
-        const allMonths = Object.keys(state.payouts).sort().reverse();
+        const allMonths = getAllKnownPayoutMonths();
         let yrSal = 0, yrOt = 0, yrPark = 0, yrPend = 0;
         allMonths.forEach((mKey) => {
-          const x = getPayoutNumbers(mKey);
-          if (x.p.salary.received) yrSal += x.salAmt; else yrPend += x.salAmt;
-          if (x.p.ot.received) yrOt += x.otAmt; else yrPend += x.otAmt;
-          if (x.p.parking.received) yrPark += x.parkAmt; else yrPend += x.parkAmt;
+          const ed = getEarnedMonthData(mKey);
+          if (ed.p.salary.received) yrSal += ed.salAmt; else if (mKey <= getDubaiTodayStr().slice(0, 7)) yrPend += ed.salAmt;
+          if (ed.p.ot.received) yrOt += ed.otAmt; else yrPend += ed.otAmt;
+          if (ed.p.parking.received) yrPark += ed.parkAmt; else yrPend += ed.parkAmt;
         });
 
+        // Build Pending Future & Past Pipeline Queue (all months with pending OT or Parking!)
+        const pendingQueue = allMonths
+          .map((mKey) => getEarnedMonthData(mKey))
+          .filter((ed) => (!ed.p.ot.received && ed.otAmt > 0) || (!ed.p.parking.received && ed.parkAmt > 0))
+          .sort((a, b) => a.otDueYm.localeCompare(b.otDueYm));
+
+        const anyDueNowPending = !pay.p.salary.received || (!pay.otRec.received && pay.otAmt > 0) || (!pay.parkRec.received && pay.parkAmt > 0);
+        const delayLabel = pay.otDelay > 0 ? `+${pay.otDelay} Months Cycle (${fmtMonthShort(pay.otSourceYm)} ➔ ${fmtMonthShort(ym)})` : 'Same-Month Payout';
+
         inner = `
-          <!-- Current Month 3-Part Manual Settlement Card -->
+          <!-- Current Month 3-Part Manual Settlement Card (2-Month Delayed OT & Parking Cycle) -->
           <div class="wedge-card p-5 mb-4">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
                 <div class="font-display font-extrabold text-lg">💵 ${fmtMonthShort(ym)} Payout Settlement</div>
-                <div class="text-xs text-muted">Fixed Salary Date: <strong>Every ${state.payrollConfig.fixedSalaryDay}th</strong> • Manual trigger (updates wallet only when you click Received)</div>
+                <div class="text-xs text-muted">Fixed Salary: <strong>Every ${state.payrollConfig.fixedSalaryDay}th</strong> • OT &amp; Parking: <strong>${delayLabel}</strong></div>
               </div>
-              <div class="flex gap-2">
-                ${(!pay.p.salary.received || !pay.p.ot.received || !pay.p.parking.received) ? `<button onclick="openReceiveSheet('all','${ym}')" class="clay-emerald tactile-btn px-3.5 py-2 rounded-2xl text-xs font-extrabold">✅ Receive All Together</button>` : ''}
-                <button onclick="openPayrollConfigModal()" class="clay-well tactile-btn px-3 py-2 rounded-2xl text-xs font-bold">⚙️ Rates</button>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="openPreviousHistoryModal('${pay.otSourceYm}')" class="clay-violet tactile-btn px-3 py-2 rounded-2xl text-xs font-extrabold">+ Previous OT / Parking</button>
+                ${anyDueNowPending ? `<button onclick="openReceiveSheet('all','${ym}')" class="clay-emerald tactile-btn px-3.5 py-2 rounded-2xl text-xs font-extrabold">✅ Receive All Due</button>` : ''}
+                <button onclick="openPayrollConfigModal()" class="clay-well tactile-btn px-3 py-2 rounded-2xl text-xs font-bold">⚙️ Rates &amp; Cycle</button>
               </div>
             </div>
 
             <div class="space-y-3">
-              <!-- Row 1: Monthly Salary -->
+              <!-- Row 1: Monthly Salary (Current Month) -->
               <div class="clay-well p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-bold text-sm">💰 Monthly Salary</span>
+                    <span class="font-bold text-sm">💰 Monthly Salary (${fmtMonthShort(ym)})</span>
                     <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${pay.p.salary.received ? 'bg-emerald-500/20 text-emerald-600' : pay.daysLate >= 0 ? 'bg-rose-500/20 text-rose-600' : 'bg-blue-500/15 text-blue-600'}">
                       ${pay.p.salary.received ? `Received on ${pay.p.salary.date} ✅` : pay.daysLate >= 0 ? `Salary Not Credited (${pay.daysLate}d late) ⚠️` : `Upcoming (${Math.abs(pay.daysLate)}d)`}
                     </span>
@@ -2392,71 +2719,136 @@
                 ${!pay.p.salary.received ? `<button onclick="openReceiveSheet('salary','${ym}')" class="clay-emerald tactile-btn px-4 py-2 rounded-xl text-xs font-extrabold">Mark Salary Received</button>` : ''}
               </div>
 
-              <!-- Row 2: Overtime (OT) -->
+              <!-- Row 2: Overtime (OT) Earned in M-2, Payable Now -->
               <div class="clay-well p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-bold text-sm">⏱️ Overtime (OT) Amount</span>
-                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${pay.p.ot.received ? 'bg-emerald-500/20 text-emerald-600' : 'bg-amber-500/20 text-amber-700'}">
-                      ${pay.p.ot.received ? `OT Received ${pay.p.ot.date} ✅` : 'OT Pending ⏳'}
-                    </span>
-                  </div>
-                  <div class="text-xs text-muted tabular mt-1">${pay.otHrs.toFixed(1)} hrs × AED ${state.payrollConfig.otRateAED}/h = <strong>${fmtAED(pay.otAmt)}</strong> ${pay.p.ot.walletId ? '• ' + uaeName(pay.p.ot.walletId) : ''}</div>
-                </div>
-                ${!pay.p.ot.received ? `<button onclick="openReceiveSheet('ot','${ym}')" class="clay-amber tactile-btn px-4 py-2 rounded-xl text-xs font-extrabold">Mark OT Received</button>` : ''}
-              </div>
-
-              <!-- Row 3: Parking Reimbursement -->
-              <div class="clay-well p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-bold text-sm">🅿️ Parking Reimbursement</span>
-                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${pay.p.parking.received ? 'bg-emerald-500/20 text-emerald-600' : 'bg-blue-500/15 text-blue-600'}">
-                      ${pay.p.parking.received ? `Parking Received ${pay.p.parking.date} ✅` : 'Parking Pending ⏳'}
+                    <span class="font-bold text-sm">⏱️ ${fmtMonthShort(pay.otSourceYm)} Overtime (OT)</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-violet-500/15 text-violet-600">${fmtMonthShort(pay.otSourceYm)} ➔ ${fmtMonthShort(ym)}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${pay.otRec.received ? 'bg-emerald-500/20 text-emerald-600' : pay.otAmt > 0 ? 'bg-amber-500/20 text-amber-700' : 'bg-slate-500/15 text-muted'}">
+                      ${pay.otRec.received ? `OT Received ${pay.otRec.date} ✅` : pay.otAmt > 0 ? 'OT Due Now ⏳' : 'Not Entered Yet'}
                     </span>
                   </div>
                   <div class="text-xs text-muted tabular mt-1">
-                    <strong>${fmtAED(pay.parkAmt)}</strong> • ${pay.parkRcptCount}/${pay.parkTotal} Receipts Uploaded
-                    ${pay.parkRcptCount < pay.parkTotal ? `<button onclick="dutySubTab='parking'; renderScreen();" class="text-rose-600 font-bold underline ml-1">Upload Missing 📷</button>` : ''}
+                    ${pay.otHrs.toFixed(1)} hrs ${pay.hasManualOt ? '(Manual History)' : '× AED ' + state.payrollConfig.otRateAED + '/h'} = <strong>${fmtAED(pay.otAmt)}</strong>
+                    ${pay.otRec.walletId ? ' • ' + uaeName(pay.otRec.walletId) : ''}
                   </div>
                 </div>
-                ${!pay.p.parking.received ? `<button onclick="openReceiveSheet('parking','${ym}')" class="clay-cobalt tactile-btn px-4 py-2 rounded-xl text-xs font-extrabold">Mark Parking Received</button>` : ''}
+                <div class="flex gap-1.5 flex-shrink-0">
+                  <button onclick="openPreviousHistoryModal('${pay.otSourceYm}','ot')" class="clay-well tactile-btn px-3 py-2 rounded-xl text-xs font-bold">${pay.otAmt > 0 ? '✏️ Edit' : '+ Enter ' + fmtMonthShort(pay.otSourceYm).slice(0,3) + ' OT'}</button>
+                  ${(!pay.otRec.received && pay.otAmt > 0) ? `<button onclick="openReceiveSheet('ot','${pay.otSourceYm}')" class="clay-amber tactile-btn px-3.5 py-2 rounded-xl text-xs font-extrabold">Mark OT Received</button>` : ''}
+                </div>
+              </div>
+
+              <!-- Row 3: Parking Reimbursement Earned in M-2, Payable Now -->
+              <div class="clay-well p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-sm">🅿️ ${fmtMonthShort(pay.parkSourceYm)} Parking Claim</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-violet-500/15 text-violet-600">${fmtMonthShort(pay.parkSourceYm)} ➔ ${fmtMonthShort(ym)}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${pay.parkRec.received ? 'bg-emerald-500/20 text-emerald-600' : pay.parkAmt > 0 ? 'bg-blue-500/15 text-blue-600' : 'bg-slate-500/15 text-muted'}">
+                      ${pay.parkRec.received ? `Parking Received ${pay.parkRec.date} ✅` : pay.parkAmt > 0 ? 'Parking Due Now ⏳' : 'Not Entered Yet'}
+                    </span>
+                  </div>
+                  <div class="text-xs text-muted tabular mt-1">
+                    <strong>${fmtAED(pay.parkAmt)}</strong> • ${pay.hasManualPark ? (pay.parkTotal ? pay.parkTotal + ' Tickets (Manual)' : 'Manual History') : `${pay.parkRcptCount}/${pay.parkTotal} Receipts`}
+                    ${pay.parkRec.walletId ? ' • ' + uaeName(pay.parkRec.walletId) : ''}
+                  </div>
+                </div>
+                <div class="flex gap-1.5 flex-shrink-0">
+                  <button onclick="openPreviousHistoryModal('${pay.parkSourceYm}','parking')" class="clay-well tactile-btn px-3 py-2 rounded-xl text-xs font-bold">${pay.parkAmt > 0 ? '✏️ Edit' : '+ Enter ' + fmtMonthShort(pay.parkSourceYm).slice(0,3) + ' Park'}</button>
+                  ${(!pay.parkRec.received && pay.parkAmt > 0) ? `<button onclick="openReceiveSheet('parking','${pay.parkSourceYm}')" class="clay-cobalt tactile-btn px-3.5 py-2 rounded-xl text-xs font-extrabold">Mark Received</button>` : ''}
+                </div>
               </div>
             </div>
+          </div>
+
+          <!-- Upcoming Delayed OT & Parking Payout Pipeline Queue -->
+          <div class="wedge-card p-5 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <div class="font-display font-extrabold text-base">⏳ Pending OT &amp; Parking Payout Queue</div>
+                <div class="text-xs text-muted">Auto-scheduled (+${pay.otDelay}M cycle: Oct ➔ Dec, Nov ➔ Jan, Dec ➔ Feb)</div>
+              </div>
+              <button onclick="openPreviousHistoryModal('${shiftMonth(ym, -1)}')" class="clay-well tactile-btn px-3 py-1.5 rounded-xl text-xs font-bold">+ Add Past Month</button>
+            </div>
+            ${pendingQueue.length ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                ${pendingQueue.map((ed) => {
+                  const isDueNow = ed.otDueYm <= ym;
+                  const otP = !ed.p.ot.received && ed.otAmt > 0;
+                  const pkP = !ed.p.parking.received && ed.parkAmt > 0;
+                  return `
+                    <div class="clay-well p-3.5 rounded-2xl flex flex-col justify-between gap-2 ${isDueNow ? 'border border-amber-500/45' : ''}">
+                      <div>
+                        <div class="flex items-center justify-between gap-1">
+                          <span class="font-extrabold text-xs">${fmtMonthShort(ed.earnedYm)} Work</span>
+                          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isDueNow ? 'bg-amber-500/20 text-amber-700' : 'bg-blue-500/15 text-blue-600'}">Due ${fmtMonthShort(ed.otDueYm)}</span>
+                        </div>
+                        <div class="text-[11px] text-sub tabular mt-1.5 space-y-0.5">
+                          ${otP ? `<div>⏱️ OT (${ed.otHrs.toFixed(1)}h): <strong>${fmtAED(ed.otAmt)}</strong></div>` : ''}
+                          ${pkP ? `<div>🅿️ Parking: <strong>${fmtAED(ed.parkAmt)}</strong></div>` : ''}
+                        </div>
+                      </div>
+                      <div class="flex gap-1.5 pt-1">
+                        <button onclick="openPreviousHistoryModal('${ed.earnedYm}')" class="wedge-card tactile-btn px-2.5 py-1.5 rounded-xl text-[10px] font-bold">✏️ Edit</button>
+                        ${otP ? `<button onclick="openReceiveSheet('ot','${ed.earnedYm}')" class="clay-amber tactile-btn flex-1 py-1.5 rounded-xl text-[10px] font-extrabold">Rec OT</button>` : ''}
+                        ${pkP ? `<button onclick="openReceiveSheet('parking','${ed.earnedYm}')" class="clay-cobalt tactile-btn flex-1 py-1.5 rounded-xl text-[10px] font-extrabold">Rec Park</button>` : ''}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : `<div class="text-xs text-muted text-center py-4">No pending OT or Parking payouts right now. Tap <strong>+ Previous OT / Parking</strong> to add earlier months!</div>`}
           </div>
 
           <!-- Yearly KPI Strip -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
             <div class="wedge-card p-3.5"><div class="text-[10px] font-bold uppercase text-muted">Salary Received</div><div class="tabular font-extrabold text-base text-emerald-600 mt-0.5">${fmtAED(yrSal)}</div></div>
-            <div class="wedge-card p-3.5"><div class="text-[10px] font-bold uppercase text-muted">OT Earned</div><div class="tabular font-extrabold text-base text-amber-600 mt-0.5">${fmtAED(yrOt)}</div></div>
-            <div class="wedge-card p-3.5"><div class="text-[10px] font-bold uppercase text-muted">Parking Claimed</div><div class="tabular font-extrabold text-base text-blue-600 mt-0.5">${fmtAED(yrPark)}</div></div>
-            <div class="wedge-card p-3.5"><div class="text-[10px] font-bold uppercase text-muted">Pending Company</div><div class="tabular font-extrabold text-base text-rose-600 mt-0.5">${fmtAED(yrPend)}</div></div>
+            <div class="wedge-card p-3.5"><div class="text-[10px] font-bold uppercase text-muted">OT Received</div><div class="tabular font-extrabold text-base text-amber-600 mt-0.5">${fmtAED(yrOt)}</div></div>
+            <div class="wedge-card p-3.5"><div class="text-[10px] font-bold uppercase text-muted">Parking Received</div><div class="tabular font-extrabold text-base text-blue-600 mt-0.5">${fmtAED(yrPark)}</div></div>
+            <div class="wedge-card p-3.5"><div class="text-[10px] font-bold uppercase text-muted">Total Pending</div><div class="tabular font-extrabold text-base text-rose-600 mt-0.5">${fmtAED(yrPend)}</div></div>
           </div>
 
           <!-- Every-Month Payout History & Report Table -->
           <div class="wedge-card p-5">
-            <div class="flex items-center justify-between mb-3">
-              <div class="font-display font-extrabold text-base">📊 Every-Month Payout Report</div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <div class="font-display font-extrabold text-base">📊 Every-Month Earned &amp; Payout Report</div>
+                <div class="text-[11px] text-muted">Tap any row's Edit/Receive to update OT &amp; Parking anytime</div>
+              </div>
               <button onclick="applyPdfPreset('payroll', true)" class="clay-cobalt tactile-btn px-3 py-1.5 rounded-xl text-xs font-bold">📄 Export PDF</button>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
                 <thead class="text-[10px] uppercase text-muted border-b" style="border-color:var(--divider);">
-                  <tr><th class="py-2 pr-3">Month</th><th class="py-2 pr-3">Salary</th><th class="py-2 pr-3">OT</th><th class="py-2 pr-3">Parking</th><th class="py-2 pr-3">Total Rec</th><th class="py-2">Status</th></tr>
+                  <tr><th class="py-2 pr-3">Earned Month</th><th class="py-2 pr-3">Salary</th><th class="py-2 pr-3">OT (Due M+${pay.otDelay})</th><th class="py-2 pr-3">Parking (Due M+${pay.parkDelay})</th><th class="py-2 pr-3">Received</th><th class="py-2">Action</th></tr>
                 </thead>
                 <tbody class="divide-y" style="border-color:var(--divider);">
                   ${allMonths.map((mKey) => {
-                    const x = getPayoutNumbers(mKey);
-                    const totRec = (x.p.salary.received ? x.salAmt : 0) + (x.p.ot.received ? x.otAmt : 0) + (x.p.parking.received ? x.parkAmt : 0);
-                    const allDone = x.p.salary.received && x.p.ot.received && x.p.parking.received;
+                    const ed = getEarnedMonthData(mKey);
+                    const totRec = (ed.p.salary.received ? ed.salAmt : 0) + (ed.p.ot.received ? ed.otAmt : 0) + (ed.p.parking.received ? ed.parkAmt : 0);
+                    const allDone = ed.p.salary.received && (ed.p.ot.received || ed.otAmt === 0) && (ed.p.parking.received || ed.parkAmt === 0);
                     return `
                       <tr>
-                        <td class="py-3 pr-3 font-extrabold">${fmtMonthShort(mKey)}</td>
-                        <td class="py-3 pr-3 tabular">${fmtAED(x.salAmt)}<div class="text-[10px] text-muted">${x.p.salary.received ? x.p.salary.date + ' • ' + uaeName(x.p.salary.walletId) : 'Not Credited'}</div></td>
-                        <td class="py-3 pr-3 tabular">${fmtAED(x.otAmt)}<div class="text-[10px] text-muted">${x.p.ot.received ? x.p.ot.date : 'Pending'}</div></td>
-                        <td class="py-3 pr-3 tabular">${fmtAED(x.parkAmt)}<div class="text-[10px] text-muted">${x.p.parking.received ? x.p.parking.date : 'Pending'}</div></td>
-                        <td class="py-3 pr-3 tabular font-extrabold text-emerald-600">${fmtAED(totRec)}</td>
-                        <td class="py-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${allDone ? 'bg-emerald-500/20 text-emerald-600' : 'bg-rose-500/20 text-rose-600'}">${allDone ? '🟢 Cleared' : '🔴 Pending'}</span></td>
+                        <td class="py-3 pr-3 font-extrabold whitespace-nowrap">${fmtMonthShort(mKey)}</td>
+                        <td class="py-3 pr-3 tabular whitespace-nowrap">${fmtAED(ed.salAmt)}<div class="text-[10px] text-muted">${ed.p.salary.received ? '✅ ' + ed.p.salary.date : '⏳ Pending'}</div></td>
+                        <td class="py-3 pr-3 tabular whitespace-nowrap">
+                          <strong>${fmtAED(ed.otAmt)}</strong> ${ed.otHrs ? `<span class="text-[10px] text-muted">(${ed.otHrs.toFixed(1)}h)</span>` : ''}
+                          <div class="text-[10px] ${ed.p.ot.received ? 'text-emerald-600' : 'text-amber-600'}">${ed.p.ot.received ? '✅ Recd ' + ed.p.ot.date : (ed.otAmt > 0 ? '⏳ Due ' + fmtMonthShort(ed.otDueYm) : '—')}</div>
+                        </td>
+                        <td class="py-3 pr-3 tabular whitespace-nowrap">
+                          <strong>${fmtAED(ed.parkAmt)}</strong>
+                          <div class="text-[10px] ${ed.p.parking.received ? 'text-emerald-600' : 'text-blue-600'}">${ed.p.parking.received ? '✅ Recd ' + ed.p.parking.date : (ed.parkAmt > 0 ? '⏳ Due ' + fmtMonthShort(ed.parkDueYm) : '—')}</div>
+                        </td>
+                        <td class="py-3 pr-3 tabular font-extrabold text-emerald-600 whitespace-nowrap">${fmtAED(totRec)}</td>
+                        <td class="py-3 whitespace-nowrap">
+                          <div class="flex items-center gap-1">
+                            <button onclick="openPreviousHistoryModal('${mKey}')" class="clay-well tactile-btn px-2 py-1 rounded-lg text-[10px] font-bold">✏️ Edit</button>
+                            ${(!ed.p.ot.received && ed.otAmt > 0) ? `<button onclick="openReceiveSheet('ot','${mKey}')" class="clay-amber tactile-btn px-2 py-1 rounded-lg text-[10px] font-bold">Rec OT</button>` : ''}
+                            ${allDone ? '<span class="text-[10px] font-extrabold text-emerald-600 ml-1">🟢</span>' : ''}
+                          </div>
+                        </td>
                       </tr>
                     `;
                   }).join('')}
@@ -2467,7 +2859,8 @@
         `;
       } else if (dutySubTab === 'ot') {
         const shifts = state.shifts.filter((s) => s.date.startsWith(ym)).sort((a, b) => b.date.localeCompare(a.date));
-        const totH = shifts.reduce((s, x) => s + x.totalHrs, 0), totOT = shifts.reduce((s, x) => s + x.otHrs, 0);
+        const ed = getEarnedMonthData(ym);
+        const totH = shifts.reduce((s, x) => s + x.totalHrs, 0);
         const active = state.activeShift, elSec = active ? getActiveShiftSec() : 0;
         const isOt = active && (active.isOffDay || elSec / 3600 > state.owner.standardHours);
         const maxH = Math.max(14, ...shifts.map((s) => s.totalHrs));
@@ -2481,16 +2874,26 @@
                 <span>Off-Day / Holiday (Full OT)</span>
               </label>
             </div>
-            <div class="flex gap-2">
-              ${!active ? `<button onclick="startShift()" class="clay-emerald tactile-btn px-5 py-3 rounded-2xl text-xs font-extrabold">▶ Start Duty</button>` : `<button onclick="endShift()" class="clay-rose tactile-btn px-5 py-3 rounded-2xl text-xs font-extrabold">⏹ End &amp; Log</button>`}
-              <button onclick="openAddShiftModal()" class="clay-amber tactile-btn px-4 py-3 rounded-2xl text-xs font-extrabold">+ Manual</button>
+            <div class="flex flex-wrap gap-2 justify-center">
+              ${!active ? `<button onclick="startShift()" class="clay-emerald tactile-btn px-4 py-3 rounded-2xl text-xs font-extrabold">▶ Start Duty</button>` : `<button onclick="endShift()" class="clay-rose tactile-btn px-4 py-3 rounded-2xl text-xs font-extrabold">⏹ End &amp; Log</button>`}
+              <button onclick="openAddShiftModal()" class="clay-amber tactile-btn px-3.5 py-3 rounded-2xl text-xs font-extrabold">+ Day Shift</button>
+              <button onclick="openPreviousHistoryModal('${shiftMonth(ym, -1)}','ot')" class="clay-violet tactile-btn px-3.5 py-3 rounded-2xl text-xs font-extrabold">+ Previous Month OT</button>
             </div>
           </div>
+
           <div class="grid grid-cols-3 gap-3 mb-4">
             <div class="wedge-card p-3.5"><div class="text-[10px] font-bold uppercase text-muted">Worked</div><div class="tabular font-extrabold text-lg">${totH.toFixed(1)}h</div></div>
-            <div class="wedge-card p-3.5"><div class="text-[10px] font-bold uppercase text-muted">Overtime</div><div class="tabular font-extrabold text-lg text-amber-600">+${totOT.toFixed(1)}h</div></div>
-            <div class="wedge-card p-3.5"><div class="text-[10px] font-bold uppercase text-muted">Est. OT Pay</div><div class="tabular font-extrabold text-lg text-emerald-600">${fmtAED(totOT * state.payrollConfig.otRateAED)}</div></div>
+            <div class="wedge-card p-3.5"><div class="text-[10px] font-bold uppercase text-muted">${fmtMonthShort(ym).slice(0,3)} OT</div><div class="tabular font-extrabold text-lg text-amber-600">+${ed.otHrs.toFixed(1)}h</div></div>
+            <div class="wedge-card p-3.5"><div class="text-[10px] font-bold uppercase text-muted">Due ${fmtMonthShort(ed.otDueYm)}</div><div class="tabular font-extrabold text-lg text-emerald-600">${fmtAED(ed.otAmt)}</div></div>
           </div>
+
+          ${ed.hasManualOt ? `
+            <div class="wedge-card p-3.5 mb-4 flex items-center justify-between gap-2 border-l-4 border-l-violet-500">
+              <div class="text-xs"><strong>📝 Manual OT History (${fmtMonthShort(ym)}):</strong> ${ed.otHrs.toFixed(1)}h • <strong>${fmtAED(ed.otAmt)}</strong> • ${ed.p.ot.received ? 'Received ' + ed.p.ot.date + ' ✅' : 'Due ' + fmtMonthShort(ed.otDueYm)}</div>
+              <button onclick="openPreviousHistoryModal('${ym}','ot')" class="clay-well tactile-btn px-2.5 py-1 rounded-xl text-[11px] font-bold">✏️ Edit</button>
+            </div>
+          ` : ''}
+
           <div class="wedge-card p-4 mb-4">
             <div class="text-xs font-bold uppercase text-muted mb-2">Daily Hours (${state.owner.standardHours}h Base Line)</div>
             <div class="relative flex items-end justify-between gap-2 h-[100px] pt-2">
@@ -2507,15 +2910,16 @@
             </div>
           </div>
           <div class="wedge-card divide-y" style="border-color:var(--divider);">
-            ${shifts.map((s) => `
+            ${shifts.length ? shifts.map((s) => `
               <div class="p-3.5 flex items-center justify-between ${newlyAddedId === s.id ? 'just-added-pulse' : ''}">
                 <div><div class="font-bold text-sm tabular">${s.date} <span class="text-xs text-muted">${s.start}–${s.end}</span></div><div class="text-xs text-muted">${s.note || 'Duty shift'}</div></div>
                 <div class="text-right tabular"><div class="font-extrabold text-sm">${s.totalHrs}h</div><div class="text-[11px] font-bold text-amber-600">+${s.otHrs}h OT</div></div>
               </div>
-            `).join('')}
+            `).join('') : `<div class="p-5 text-center text-xs text-muted">No daily shift rows for ${fmtMonthShort(ym)}. Use <strong>+ Day Shift</strong> or <strong>+ Previous Month OT</strong>.</div>`}
           </div>
         `;
       } else if (dutySubTab === 'parking') {
+        const ed = getEarnedMonthData(ym);
         const list = state.parking.filter((p) => {
           if (!p.date.startsWith(ym)) return false;
           if (parkFilter === 'with' && !p.photoId) return false;
@@ -2530,10 +2934,21 @@
                 <button onclick="parkFilter='${k}'; renderScreen();" class="tactile-btn px-3 py-1.5 rounded-full text-xs font-bold ${parkFilter === k ? 'clay-cobalt' : 'clay-well text-sub'}">${lbl}</button>
               `).join('')}
             </div>
-            <button onclick="applyPdfPreset('parking_photos', true)" class="clay-cobalt tactile-btn px-3 py-1.5 rounded-xl text-xs font-bold">📄 Parking + Photos PDF</button>
+            <div class="flex gap-1.5 flex-wrap">
+              <button onclick="openPreviousHistoryModal('${shiftMonth(ym, -1)}','parking')" class="clay-violet tactile-btn px-3 py-1.5 rounded-xl text-xs font-bold">+ Previous Month Parking</button>
+              <button onclick="applyPdfPreset('parking_photos', true)" class="clay-cobalt tactile-btn px-3 py-1.5 rounded-xl text-xs font-bold">📄 PDF + Photos</button>
+            </div>
           </div>
+
+          ${ed.hasManualPark ? `
+            <div class="wedge-card p-3.5 mb-4 flex items-center justify-between gap-2 border-l-4 border-l-blue-500">
+              <div class="text-xs"><strong>🅿️ Manual Parking History (${fmtMonthShort(ym)}):</strong> <strong>${fmtAED(ed.parkAmt)}</strong> ${ed.parkTotal ? `(${ed.parkTotal} tickets)` : ''} • ${ed.p.parking.received ? 'Received ' + ed.p.parking.date + ' ✅' : 'Due ' + fmtMonthShort(ed.parkDueYm)}</div>
+              <button onclick="openPreviousHistoryModal('${ym}','parking')" class="clay-well tactile-btn px-2.5 py-1 rounded-xl text-[11px] font-bold">✏️ Edit</button>
+            </div>
+          ` : ''}
+
           <div class="space-y-3">
-            ${list.map((p) => {
+            ${list.length ? list.map((p) => {
               const img = p.photoId ? receiptCache[p.photoId] : '';
               return `
                 <div class="wedge-card p-4 flex items-center justify-between gap-3 ${newlyAddedId === p.id ? 'just-added-pulse' : ''}">
@@ -2541,7 +2956,7 @@
                     ${img ? `<img src="${img}" onclick="openLightbox('${p.photoId}','${p.date} • ${p.zone} • ${fmtAED(p.amount)}')" class="w-12 h-14 object-cover rounded-xl border-2 border-white shadow cursor-pointer flex-shrink-0"/>` : `<div class="w-12 h-12 rounded-2xl clay-well flex items-center justify-center text-xl">🅿️</div>`}
                     <div class="min-w-0">
                       <div class="font-bold text-sm truncate">${p.zone} <span class="text-xs text-blue-600 tabular">(${p.hours}h)</span></div>
-                      <div class="text-[11px] text-muted tabular">${p.date} • ${p.claimed ? '✅ Reimbursed' : '⏳ Pending Claim'}</div>
+                      <div class="text-[11px] text-muted tabular">${p.date} • ${p.claimed ? '✅ Reimbursed' : '⏳ Due ' + fmtMonthShort(shiftMonth(p.date.slice(0,7), getParkingDelay()))}</div>
                     </div>
                   </div>
                   <div class="flex items-center gap-2 flex-shrink-0">
@@ -2550,14 +2965,14 @@
                   </div>
                 </div>
               `;
-            }).join('')}
+            }).join('') : `<div class="wedge-card p-5 text-center text-xs text-muted">No individual parking tickets for ${fmtMonthShort(ym)}. Tap <strong>+ Parking</strong> or <strong>+ Previous Month Parking</strong>.</div>`}
           </div>
         `;
       } else {
         const list = state.carExpenses.filter((c) => c.date.startsWith(ym)).sort((a, b) => b.date.localeCompare(a.date));
         inner = `
           <div class="space-y-3">
-            ${list.map((c) => `
+            ${list.length ? list.map((c) => `
               <div class="wedge-card p-4 flex items-center justify-between gap-3 ${newlyAddedId === c.id ? 'just-added-pulse' : ''}">
                 <div class="flex items-center gap-3">
                   <div class="w-11 h-11 rounded-2xl clay-amber flex items-center justify-center text-xl">${c.category.includes('Oil') ? '🛢️' : c.category.includes('Wash') ? '🧼' : '🔧'}</div>
@@ -2565,15 +2980,16 @@
                 </div>
                 <span class="tabular font-extrabold text-sm">${fmtAED(c.amount)}</span>
               </div>
-            `).join('')}
+            `).join('') : `<div class="wedge-card p-5 text-center text-xs text-muted">No car expenses for ${fmtMonthShort(ym)}.</div>`}
           </div>
         `;
       }
 
       return `
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div><h2 class="font-display font-extrabold text-2xl">🚗 Duty, Car &amp; Payroll</h2><p class="text-xs text-muted">${state.owner.carModel} • ${state.owner.plateNo}</p></div>
-          <div class="flex gap-1.5">
+          <div><h2 class="font-display font-extrabold text-2xl">🚗 Duty, Car &amp; Payroll</h2><p class="text-xs text-muted">${state.owner.carModel} ${state.owner.plateNo ? '• ' + state.owner.plateNo : ''}</p></div>
+          <div class="flex gap-1.5 flex-wrap">
+            <button onclick="openPreviousHistoryModal('${shiftMonth(ym, -2)}')" class="clay-violet tactile-btn px-3 py-2 rounded-2xl text-xs font-bold">+ Past OT/Park</button>
             <button onclick="openAddParkingModal()" class="clay-cobalt tactile-btn px-3 py-2 rounded-2xl text-xs font-bold">+ Parking</button>
             <button onclick="openAddCarExpModal()" class="clay-amber tactile-btn px-3 py-2 rounded-2xl text-xs font-bold">+ Car Exp</button>
           </div>
@@ -2942,18 +3358,32 @@
     function openSheet(html) { document.getElementById('sheet-content').innerHTML = html; document.getElementById('sheet-backdrop').classList.add('open'); document.getElementById('sheet-panel').classList.add('open'); }
     function closeSheet() { document.getElementById('sheet-backdrop').classList.remove('open'); document.getElementById('sheet-panel').classList.remove('open'); }
 
-    /* Manual-Trigger Salary / OT / Parking Settlement Sheet */
+    /* Manual-Trigger Salary / OT / Parking Settlement Sheet (Supports 2-Month Delayed Cycle!) */
     function openReceiveSheet(type, ym) {
-      const pay = getPayoutNumbers(ym);
-      const defAmt = type === 'salary' ? pay.salAmt : type === 'ot' ? pay.otAmt : type === 'parking' ? pay.parkAmt : (
-        (!pay.p.salary.received ? pay.salAmt : 0) + (!pay.p.ot.received ? pay.otAmt : 0) + (!pay.p.parking.received ? pay.parkAmt : 0)
-      );
-      const titleMap = { salary:'💰 Receive Monthly Salary', ot:'⏱️ Receive OT Amount', parking:'🅿️ Receive Parking Claim', all:'✅ Receive All Together' };
+      let defAmt = 0, subtitle = '';
+      if (type === 'salary') {
+        const ed = getEarnedMonthData(ym);
+        defAmt = ed.salAmt;
+        subtitle = `Monthly Salary for <strong>${fmtMonthShort(ym)}</strong>`;
+      } else if (type === 'ot') {
+        const ed = getEarnedMonthData(ym);
+        defAmt = ed.otAmt;
+        subtitle = `OT Earned in <strong>${fmtMonthShort(ym)}</strong> (${ed.otHrs.toFixed(1)}h) ➔ Due <strong>${fmtMonthShort(ed.otDueYm)}</strong>`;
+      } else if (type === 'parking') {
+        const ed = getEarnedMonthData(ym);
+        defAmt = ed.parkAmt;
+        subtitle = `Parking Earned in <strong>${fmtMonthShort(ym)}</strong> ➔ Due <strong>${fmtMonthShort(ed.parkDueYm)}</strong>`;
+      } else {
+        const pay = getPayoutNumbers(ym);
+        defAmt = (!pay.p.salary.received ? pay.salAmt : 0) + (!pay.otRec.received ? pay.otAmt : 0) + (!pay.parkRec.received ? pay.parkAmt : 0);
+        subtitle = `${fmtMonthShort(ym)} Salary + ${fmtMonthShort(pay.otSourceYm)} OT &amp; Parking (all due in ${fmtMonthShort(ym)})`;
+      }
+      const titleMap = { salary:'💰 Receive Monthly Salary', ot:'⏱️ Receive OT Payout', parking:'🅿️ Receive Parking Claim', all:'✅ Receive All Due Together' };
       openSheet(`
         <div class="flex items-center justify-between mb-3"><h3 class="font-display font-extrabold text-lg">${titleMap[type]}</h3><button onclick="closeSheet()" class="clay-well px-3 py-1 rounded-full text-xs font-bold">Close</button></div>
-        <p class="text-xs text-muted mb-3">For <strong>${fmtMonthShort(ym)}</strong> • Choose exact destination wallet at this moment.</p>
+        <p class="text-xs text-muted mb-3">${subtitle} • Credits your chosen wallet &amp; logs in Daily Ledger.</p>
         <form onsubmit="confirmReceivePayout(event,'${type}','${ym}')" class="space-y-3">
-          <div><label class="text-[10px] font-bold uppercase text-muted">Amount Received (AED)</label><input name="amount" type="number" step="0.01" value="${defAmt}" required class="clay-input tabular font-extrabold text-xl mt-1"/></div>
+          <div><label class="text-[10px] font-bold uppercase text-muted">Exact Amount Received (AED)</label><input name="amount" type="number" step="0.01" value="${defAmt}" required class="clay-input tabular font-extrabold text-xl mt-1"/></div>
           <div class="grid grid-cols-2 gap-2.5">
             <div><label class="text-[10px] font-bold uppercase text-muted">Date Received (Ennu Kitti)</label><input name="date" type="date" value="${TODAY_STR}" required class="clay-input tabular mt-1"/></div>
             <div><label class="text-[10px] font-bold uppercase text-muted">Destination Wallet</label><select name="walletId" class="clay-input text-xs font-bold mt-1">${state.uaeWallets.map((w) => `<option value="${w.id}">${w.name}</option>`).join('')}</select></div>
@@ -2968,41 +3398,214 @@
       e.preventDefault();
       const fd = new FormData(e.target);
       const amt = parseFloat(fd.get('amount')) || 0, dt = fd.get('date'), wId = fd.get('walletId'), note = fd.get('note').trim();
-      const p = ensurePayoutMonth(ym);
-      const pay = getPayoutNumbers(ym);
 
-      const creditOne = (k, a, title, cat) => {
-        p[k] = { received:true, amount:a, date:dt, walletId:wId, note };
+      const creditPart = (targetYm, partKey, a, title, cat) => {
+        const p = ensurePayoutMonth(targetYm);
+        p[partKey] = { ...p[partKey], received:true, amount:a, date:dt, walletId:wId, note };
         updateUae(wId, a);
-        state.transactions.unshift({ id:uid('t'), type:'income', amount:a, title:`${title} — ${fmtMonthShort(ym)}`, category:cat, walletId:wId, date:dt, time:new Date().toTimeString().slice(0,5) });
+        state.transactions.unshift({ id:uid('t'), type:'income', amount:a, title:`${title} (${fmtMonthShort(targetYm)})`, category:cat, walletId:wId, date:dt, time:new Date().toTimeString().slice(0,5) });
       };
 
-      if (type === 'salary') creditOne('salary', amt, 'Monthly Salary', 'Salary / Income');
-      else if (type === 'ot') creditOne('ot', amt, 'Overtime (OT) Pay', 'OT / Parking');
-      else if (type === 'parking') {
-        creditOne('parking', amt, 'Parking Reimbursement', 'OT / Parking');
+      if (type === 'salary') {
+        creditPart(ym, 'salary', amt, 'Monthly Salary', 'Salary / Income');
+      } else if (type === 'ot') {
+        creditPart(ym, 'ot', amt, 'OT Payout', 'OT / Parking');
+      } else if (type === 'parking') {
+        creditPart(ym, 'parking', amt, 'Parking Claim', 'OT / Parking');
         state.parking.filter((x) => x.date.startsWith(ym) && x.paidFrom.includes('Claimable')).forEach((x) => { x.claimed = true; });
       } else {
-        if (!p.salary.received) creditOne('salary', pay.salAmt, 'Monthly Salary', 'Salary / Income');
-        if (!p.ot.received && pay.otAmt > 0) creditOne('ot', pay.otAmt, 'Overtime (OT) Pay', 'OT / Parking');
-        if (!p.parking.received && pay.parkAmt > 0) {
-          creditOne('parking', pay.parkAmt, 'Parking Reimbursement', 'OT / Parking');
-          state.parking.filter((x) => x.date.startsWith(ym) && x.paidFrom.includes('Claimable')).forEach((x) => { x.claimed = true; });
+        const pay = getPayoutNumbers(ym);
+        if (!pay.p.salary.received && pay.salAmt > 0) creditPart(ym, 'salary', pay.salAmt, 'Monthly Salary', 'Salary / Income');
+        if (!pay.otRec.received && pay.otAmt > 0) creditPart(pay.otSourceYm, 'ot', pay.otAmt, 'OT Payout', 'OT / Parking');
+        if (!pay.parkRec.received && pay.parkAmt > 0) {
+          creditPart(pay.parkSourceYm, 'parking', pay.parkAmt, 'Parking Claim', 'OT / Parking');
+          state.parking.filter((x) => x.date.startsWith(pay.parkSourceYm) && x.paidFrom.includes('Claimable')).forEach((x) => { x.claimed = true; });
         }
       }
       saveState(); closeSheet(); renderAll();
       triggerCelebration('Credited! 💰', `${fmtAED(amt)} added to ${uaeName(wId)}`);
     }
 
+    /* Manual Previous Month OT & Parking History Modal (Any Past Month!) */
+    function openPreviousHistoryModal(defaultYm, focusSection = 'all') {
+      const ym = defaultYm || shiftMonth(state.selectedMonth, -2);
+      const ed = getEarnedMonthData(ym);
+      const quickMonths = [0, -1, -2, -3, -4].map((d) => shiftMonth(state.selectedMonth, d));
+      const wOpts = state.uaeWallets.map((w) => `<option value="${w.id}">${w.name}</option>`).join('');
+
+      openSheet(`
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-display font-extrabold text-lg">📝 Previous Month OT &amp; Parking</h3>
+          <button onclick="closeSheet()" class="clay-well px-3 py-1 rounded-full text-xs font-bold">Close</button>
+        </div>
+        <p class="text-xs text-muted mb-3">Enter any previous month's OT hours/AED &amp; Parking claim. Payout month auto-calculates (+${getOtDelay()}M cycle).</p>
+
+        <form onsubmit="submitPreviousHistory(event)" class="space-y-3">
+          <div>
+            <label class="text-[10px] font-extrabold uppercase text-muted">1. Select Earned Month (Work Cheytha Maasam)</label>
+            <input id="prev-ym" name="earnedYm" type="month" value="${ym}" required onchange="openPreviousHistoryModal(this.value,'${focusSection}')" class="clay-input tabular font-extrabold mt-1"/>
+            <div class="flex gap-1.5 overflow-x-auto pt-2 pb-0.5">
+              ${quickMonths.map((mk) => `<button type="button" onclick="openPreviousHistoryModal('${mk}','${focusSection}')" class="tactile-btn px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap ${mk===ym?'clay-cobalt':'clay-well text-sub'}">${fmtMonthShort(mk)}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="clay-well p-2.5 rounded-xl text-center text-xs font-bold text-blue-600">
+            📅 Earned in <strong>${fmtMonthShort(ym)}</strong> ➔ Payout Due in <strong>${fmtMonthShort(ed.otDueYm)}</strong> (+${getOtDelay()}M Cycle)
+          </div>
+
+          <!-- Overtime History Block -->
+          <div class="wedge-card p-3.5 space-y-2.5 ${focusSection==='ot'?'ring-2 ring-amber-400':''}">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold">⏱️ ${fmtMonthShort(ym)} Overtime (OT)</span>
+              <span class="text-[10px] font-bold text-muted">Rate: AED ${state.payrollConfig.otRateAED}/hr</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] font-bold text-muted">OT Hours</label>
+                <input id="prev-ot-hrs" name="otHours" type="number" step="0.5" value="${ed.otHrs || ''}" placeholder="e.g. 18" oninput="const h=parseFloat(this.value); if(!isNaN(h)) document.getElementById('prev-ot-amt').value=(h*${state.payrollConfig.otRateAED}).toFixed(2);" class="clay-input tabular font-bold mt-0.5"/>
+              </div>
+              <div>
+                <label class="text-[10px] font-bold text-muted">OT Amount (AED)</label>
+                <input id="prev-ot-amt" name="otAmount" type="number" step="0.01" value="${ed.otAmt || ''}" placeholder="e.g. 450" class="clay-input tabular font-extrabold mt-0.5"/>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 items-center">
+              <select id="prev-ot-status" name="otStatus" onchange="document.getElementById('prev-ot-paid-box').classList.toggle('hidden', this.value!=='received')" class="clay-input text-xs font-bold">
+                <option value="pending" ${!ed.p.ot.received?'selected':''}>⏳ Pending (Due ${fmtMonthShort(ed.otDueYm)})</option>
+                <option value="received" ${ed.p.ot.received?'selected':''}>✅ Already Received</option>
+              </select>
+              <input name="otNote" value="${ed.p.ot.note || ''}" placeholder="OT Note (optional)" class="clay-input text-xs"/>
+            </div>
+            <div id="prev-ot-paid-box" class="${ed.p.ot.received?'':'hidden'} space-y-2 pt-1 border-t" style="border-color:var(--divider);">
+              <div class="grid grid-cols-2 gap-2">
+                <input name="otRecDate" type="date" value="${ed.p.ot.date || TODAY_STR}" class="clay-input text-xs tabular"/>
+                <select name="otWallet" class="clay-input text-xs font-bold">${wOpts}</select>
+              </div>
+              ${!ed.p.ot.received ? `<label class="flex items-center gap-2 text-[11px] font-bold"><input name="otCreditNow" type="checkbox" class="w-4 h-4 accent-emerald-600"/> Also add AED to current Wallet Balance &amp; Ledger</label>` : ''}
+            </div>
+          </div>
+
+          <!-- Parking History Block -->
+          <div class="wedge-card p-3.5 space-y-2.5 ${focusSection==='parking'?'ring-2 ring-blue-400':''}">
+            <div class="text-xs font-extrabold">🅿️ ${fmtMonthShort(ym)} Parking Total</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] font-bold text-muted">Parking Amount (AED)</label>
+                <input name="parkAmount" type="number" step="0.01" value="${ed.parkAmt || ''}" placeholder="e.g. 190" class="clay-input tabular font-extrabold mt-0.5"/>
+              </div>
+              <div>
+                <label class="text-[10px] font-bold text-muted">Tickets Count (Opt.)</label>
+                <input name="parkTickets" type="number" value="${ed.parkTotal || ''}" placeholder="e.g. 12" class="clay-input tabular font-bold mt-0.5"/>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 items-center">
+              <select id="prev-pk-status" name="parkStatus" onchange="document.getElementById('prev-pk-paid-box').classList.toggle('hidden', this.value!=='received')" class="clay-input text-xs font-bold">
+                <option value="pending" ${!ed.p.parking.received?'selected':''}>⏳ Pending (Due ${fmtMonthShort(ed.parkDueYm)})</option>
+                <option value="received" ${ed.p.parking.received?'selected':''}>✅ Already Received</option>
+              </select>
+              <input name="parkNote" value="${ed.p.parking.note || ''}" placeholder="Parking Note" class="clay-input text-xs"/>
+            </div>
+            <div id="prev-pk-paid-box" class="${ed.p.parking.received?'':'hidden'} space-y-2 pt-1 border-t" style="border-color:var(--divider);">
+              <div class="grid grid-cols-2 gap-2">
+                <input name="parkRecDate" type="date" value="${ed.p.parking.date || TODAY_STR}" class="clay-input text-xs tabular"/>
+                <select name="parkWallet" class="clay-input text-xs font-bold">${wOpts}</select>
+              </div>
+              ${!ed.p.parking.received ? `<label class="flex items-center gap-2 text-[11px] font-bold"><input name="parkCreditNow" type="checkbox" class="w-4 h-4 accent-emerald-600"/> Also add AED to current Wallet Balance &amp; Ledger</label>` : ''}
+            </div>
+          </div>
+
+          <button type="submit" class="clay-emerald tactile-btn w-full py-3.5 rounded-2xl text-sm font-extrabold">✅ Save ${fmtMonthShort(ym)} History</button>
+        </form>
+      `);
+    }
+
+    function submitPreviousHistory(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const ym = fd.get('earnedYm');
+      if (!ym) return;
+      const p = ensurePayoutMonth(ym);
+
+      // Save OT History
+      const otHrsRaw = fd.get('otHours'), otAmtRaw = fd.get('otAmount');
+      const otStatus = fd.get('otStatus');
+      const otNote = (fd.get('otNote') || '').trim();
+      if (otHrsRaw !== '' || otAmtRaw !== '') {
+        const hrs = otHrsRaw !== '' ? parseFloat(otHrsRaw) : null;
+        const amt = otAmtRaw !== '' ? parseFloat(otAmtRaw) : Math.round((hrs || 0) * Number(state.payrollConfig.otRateAED || 25));
+        const wasRec = Boolean(p.ot.received);
+        p.ot.manualHours = hrs;
+        p.ot.manualAmount = amt;
+        p.ot.note = otNote;
+        if (otStatus === 'received') {
+          const rDate = fd.get('otRecDate') || TODAY_STR;
+          const rWal = fd.get('otWallet') || state.uaeWallets[0]?.id;
+          p.ot.received = true; p.ot.amount = amt; p.ot.date = rDate; p.ot.walletId = rWal;
+          if (!wasRec && fd.get('otCreditNow') === 'on' && amt > 0) {
+            updateUae(rWal, amt);
+            state.transactions.unshift({ id:uid('t'), type:'income', amount:amt, title:`OT Payout (${fmtMonthShort(ym)})`, category:'OT / Parking', walletId:rWal, date:rDate, time:new Date().toTimeString().slice(0,5) });
+          }
+        } else {
+          p.ot.received = false; p.ot.amount = null; p.ot.date = ''; p.ot.walletId = '';
+        }
+      }
+
+      // Save Parking History
+      const pkAmtRaw = fd.get('parkAmount'), pkTktRaw = fd.get('parkTickets');
+      const pkStatus = fd.get('parkStatus');
+      const pkNote = (fd.get('parkNote') || '').trim();
+      if (pkAmtRaw !== '' || pkTktRaw !== '') {
+        const amt = pkAmtRaw !== '' ? parseFloat(pkAmtRaw) : 0;
+        const tkts = pkTktRaw !== '' ? parseInt(pkTktRaw, 10) : null;
+        const wasRec = Boolean(p.parking.received);
+        p.parking.manualAmount = amt;
+        p.parking.manualTickets = tkts;
+        p.parking.note = pkNote;
+        if (pkStatus === 'received') {
+          const rDate = fd.get('parkRecDate') || TODAY_STR;
+          const rWal = fd.get('parkWallet') || state.uaeWallets[0]?.id;
+          p.parking.received = true; p.parking.amount = amt; p.parking.date = rDate; p.parking.walletId = rWal;
+          state.parking.filter((x) => x.date.startsWith(ym) && x.paidFrom.includes('Claimable')).forEach((x) => { x.claimed = true; });
+          if (!wasRec && fd.get('parkCreditNow') === 'on' && amt > 0) {
+            updateUae(rWal, amt);
+            state.transactions.unshift({ id:uid('t'), type:'income', amount:amt, title:`Parking Claim (${fmtMonthShort(ym)})`, category:'OT / Parking', walletId:rWal, date:rDate, time:new Date().toTimeString().slice(0,5) });
+          }
+        } else {
+          p.parking.received = false; p.parking.amount = null; p.parking.date = ''; p.parking.walletId = '';
+        }
+      }
+
+      saveState(); closeSheet(); renderAll();
+      triggerCelebration('History Saved! 📝', `${fmtMonthShort(ym)} OT & Parking updated (Due ${fmtMonthShort(shiftMonth(ym, getOtDelay()))})`);
+    }
+
     function openPayrollConfigModal() {
       const c = state.payrollConfig;
+      const otD = getOtDelay(), pkD = getParkingDelay();
       openSheet(`
-        <h3 class="font-display font-extrabold text-lg mb-3">⚙️ Fixed Salary &amp; OT Rates</h3>
+        <div class="flex items-center justify-between mb-3"><h3 class="font-display font-extrabold text-lg">⚙️ Salary, OT Rates &amp; Delay Cycle</h3><button onclick="closeSheet()" class="clay-well px-3 py-1 rounded-full text-xs font-bold">Close</button></div>
         <form onsubmit="savePayrollConfig(event)" class="space-y-3">
           <div class="grid grid-cols-3 gap-2">
             <div><label class="text-[10px] font-bold text-muted">Fixed Day (1-31)</label><input name="day" type="number" min="1" max="31" value="${c.fixedSalaryDay}" required class="clay-input tabular font-bold"/></div>
             <div><label class="text-[10px] font-bold text-muted">Base AED</label><input name="base" type="number" value="${c.baseSalary}" required class="clay-input tabular font-bold"/></div>
             <div><label class="text-[10px] font-bold text-muted">OT AED/hr</label><input name="ot" type="number" value="${c.otRateAED}" required class="clay-input tabular font-bold"/></div>
+          </div>
+          <div class="clay-well p-3 space-y-2">
+            <div class="text-[11px] font-extrabold">📅 Delayed Payout Cycle (e.g. Oct ➔ Dec = +2 Months)</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] font-bold text-muted">OT Paid After (Months)</label>
+                <select name="otDelay" class="clay-input text-xs font-bold mt-1">
+                  ${[0,1,2,3].map((n) => `<option value="${n}" ${otD===n?'selected':''}>${n===0?'Same Month':`+${n} Month${n>1?'s':''} (${n===2?'Oct ➔ Dec':n===1?'Oct ➔ Nov':'Oct ➔ Jan'})`}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] font-bold text-muted">Parking Paid After</label>
+                <select name="parkDelay" class="clay-input text-xs font-bold mt-1">
+                  ${[0,1,2,3].map((n) => `<option value="${n}" ${pkD===n?'selected':''}>${n===0?'Same Month':`+${n} Month${n>1?'s':''} (${n===2?'Oct ➔ Dec':n===1?'Oct ➔ Nov':'Oct ➔ Jan'})`}</option>`).join('')}
+                </select>
+              </div>
+            </div>
           </div>
           <button type="submit" class="clay-cobalt tactile-btn w-full py-3 rounded-2xl text-sm font-extrabold">Save Payroll Rules</button>
         </form>
@@ -3013,7 +3616,9 @@
       state.payrollConfig.fixedSalaryDay = parseInt(fd.get('day'), 10) || 5;
       state.payrollConfig.baseSalary = parseFloat(fd.get('base')) || 5500;
       state.payrollConfig.otRateAED = parseFloat(fd.get('ot')) || 25;
-      saveState(); closeSheet(); renderAll(); triggerCelebration('Saved! ⚙️', 'Payroll rules updated');
+      state.payrollConfig.otDelayMonths = parseInt(fd.get('otDelay'), 10);
+      state.payrollConfig.parkingDelayMonths = parseInt(fd.get('parkDelay'), 10);
+      saveState(); closeSheet(); renderAll(); triggerCelebration('Saved! ⚙️', `Payout cycle updated (+${getOtDelay()}M delay)`);
     }
 
     /* Manual Duration EMI & Gold Loan Modals */
@@ -3167,10 +3772,17 @@
       };
 
       if (pdfOpts.payouts) {
-        sec('MONTHLY SALARY, OT & PARKING PAYOUT REPORT', [5,150,105], ['Month','Salary','OT','Parking','Status'],
-          Object.keys(state.payouts).sort().reverse().map((m) => {
-            const x = getPayoutNumbers(m);
-            return [fmtMonthShort(m), `${fmtAED(x.salAmt)} (${x.p.salary.received ? x.p.salary.date : 'Pending'})`, `${fmtAED(x.otAmt)} (${x.p.ot.received ? x.p.ot.date : 'Pending'})`, `${fmtAED(x.parkAmt)} (${x.p.parking.received ? x.p.parking.date : 'Pending'})`, x.p.salary.received && x.p.ot.received && x.p.parking.received ? 'CLEARED' : 'PENDING'];
+        sec(`MONTHLY SALARY, OT & PARKING REPORT (+${getOtDelay()}M PAYOUT CYCLE)`, [5,150,105], ['Earned Month','Salary','OT (Due M+'+getOtDelay()+')','Parking (Due M+'+getParkingDelay()+')','Status'],
+          getAllKnownPayoutMonths().map((m) => {
+            const ed = getEarnedMonthData(m);
+            const allOk = ed.p.salary.received && (ed.p.ot.received || ed.otAmt === 0) && (ed.p.parking.received || ed.parkAmt === 0);
+            return [
+              fmtMonthShort(m),
+              `${fmtAED(ed.salAmt)} (${ed.p.salary.received ? ed.p.salary.date : 'Pending'})`,
+              `${fmtAED(ed.otAmt)} (${ed.p.ot.received ? 'Recd ' + ed.p.ot.date : 'Due ' + fmtMonthShort(ed.otDueYm)})`,
+              `${fmtAED(ed.parkAmt)} (${ed.p.parking.received ? 'Recd ' + ed.p.parking.date : 'Due ' + fmtMonthShort(ed.parkDueYm)})`,
+              allOk ? 'CLEARED' : 'PENDING'
+            ];
           })
         );
       }
@@ -3349,12 +3961,14 @@
     function renderAvatars() { const h = state.avatarType === 'photo' && state.avatarPhoto ? `<img src="${state.avatarPhoto}" class="w-full h-full object-cover"/>` : avatarSvg(AVATARS.find((a) => a.id === state.avatarPreset) || AVATARS[0]); document.querySelectorAll('.profile-avatar-btn').forEach((el) => { el.innerHTML = h; }); }
 
     const THEME_LIST = [
+      { id:'ios-glass',      lbl:'iOS Glass',      family:'glass',     meta:'#e9eef7' },
+      { id:'ios-glass-dark', lbl:'iOS Glass Dark', family:'glass',     meta:'#080c15' },
       { id:'porcelain',      lbl:'Porcelain',      family:'porcelain', meta:'#efece5' },
       { id:'porcelain-dark', lbl:'Porcelain Dark', family:'porcelain', meta:'#17191a' },
       { id:'chromatic',      lbl:'Wedge Ceramic',  family:'wedge',     meta:'#F2EEE7' },
-      { id:'prism',          lbl:'Liquid Prism',   family:'wedge',     meta:'#ECEEF6' },
       { id:'obsidian',       lbl:'Wedge Obsidian', family:'wedge',     meta:'#0E1015' },
     ];
+    function isGlassTheme(id) { return id === 'ios-glass' || id === 'ios-glass-dark'; }
     function isPorcelainTheme(id) { return id === 'porcelain' || id === 'porcelain-dark'; }
     function applyTheme(id, save = true) {
       const t = THEME_LIST.find((x) => x.id === id) || THEME_LIST[0];
@@ -3364,25 +3978,23 @@
       if (mc) mc.setAttribute('content', t.meta);
       try { localStorage.setItem('mn_theme_pref', t.id); } catch {}
       document.querySelectorAll('.theme-name-lbl').forEach((el) => el.textContent = t.lbl);
-      const isP = t.family === 'porcelain';
-      document.querySelectorAll('.style-switch-lbl').forEach((el) => el.textContent = isP ? '🏛️ Porcelain' : '💎 Wedge');
-      document.querySelectorAll('.style-switch-ico').forEach((el) => el.textContent = isP ? '🏛️' : '💎');
+      const badge = t.family === 'glass' ? { lbl:'🫧 iOS Glass', ico:'🫧' } : t.family === 'porcelain' ? { lbl:'🏛️ Porcelain', ico:'🏛️' } : { lbl:'💎 Wedge', ico:'💎' };
+      document.querySelectorAll('.style-switch-lbl').forEach((el) => el.textContent = badge.lbl);
+      document.querySelectorAll('.style-switch-ico').forEach((el) => el.textContent = badge.ico);
       if (save) saveState();
     }
     function toggleStyleFamily() {
-      const cur = document.documentElement.getAttribute('data-theme') || state.theme || 'porcelain';
-      if (isPorcelainTheme(cur)) {
-        const lastW = localStorage.getItem('mn_last_wedge_theme') || 'chromatic';
-        localStorage.setItem('mn_last_porc_theme', cur);
-        applyTheme(lastW, true);
+      const cur = document.documentElement.getAttribute('data-theme') || state.theme || 'ios-glass';
+      if (isGlassTheme(cur)) {
+        applyTheme(cur === 'ios-glass' ? 'ios-glass-dark' : 'porcelain', true);
+      } else if (isPorcelainTheme(cur)) {
+        applyTheme('chromatic', true);
       } else {
-        const lastP = localStorage.getItem('mn_last_porc_theme') || 'porcelain';
-        localStorage.setItem('mn_last_wedge_theme', cur);
-        applyTheme(lastP, true);
+        applyTheme('ios-glass', true);
       }
     }
     function cycleTheme() {
-      const cur = document.documentElement.getAttribute('data-theme') || state.theme || 'porcelain';
+      const cur = document.documentElement.getAttribute('data-theme') || state.theme || 'ios-glass';
       const i = THEME_LIST.findIndex((x) => x.id === cur);
       applyTheme(THEME_LIST[(i + 1) % THEME_LIST.length].id, true);
     }
@@ -3421,22 +4033,20 @@
             </div>
           </div>
 
-          <!-- Dual-Architecture Design Switch: Sculpted Porcelain <-> Wedge-Glass -->
+          <!-- Design Studio Switch: iOS Liquid Glass / Sculpted Porcelain / Wedge 3D -->
           <div class="wedge-card p-3.5 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-[10px] font-extrabold uppercase text-muted">🎨 Design Architecture Switch</div>
-              <span class="text-[10px] font-bold text-emerald-600">${isPorcelainTheme(state.theme) ? 'Sculpted Porcelain' : 'Wedge-Glass 3D'}</span>
-            </div>
-            <div class="porc-groove" data-style="${isPorcelainTheme(state.theme) ? 'porcelain' : 'wedge'}">
-              <span class="porc-groove-thumb"></span>
-              <button type="button" aria-pressed="${isPorcelainTheme(state.theme)}" onclick="applyTheme(localStorage.getItem('mn_last_porc_theme')||'porcelain'); openSettings();">🏛️ Sculpted Porcelain</button>
-              <button type="button" aria-pressed="${!isPorcelainTheme(state.theme)}" onclick="applyTheme(localStorage.getItem('mn_last_wedge_theme')||'chromatic'); openSettings();">💎 Wedge-Glass 3D</button>
+              <div class="text-[10px] font-extrabold uppercase text-muted">🫧 iOS Liquid Glass &amp; Theme Studio</div>
+              <span class="text-[10px] font-bold text-blue-600">${(THEME_LIST.find((x)=>x.id===state.theme)||THEME_LIST[0]).lbl}</span>
             </div>
             <div class="grid grid-cols-2 gap-1.5">
-              ${THEME_LIST.filter((t) => t.family === 'porcelain').map((t)=>`<button onclick="applyTheme('${t.id}'); openSettings();" class="tactile-btn py-2 rounded-xl text-xs font-bold ${state.theme===t.id?'clay-emerald':'clay-well'}">${t.id==='porcelain'?'☀️':'🖤'} ${t.lbl}</button>`).join('')}
+              ${THEME_LIST.filter((t) => t.family === 'glass').map((t)=>`<button onclick="applyTheme('${t.id}'); openSettings();" class="tactile-btn py-2 rounded-xl text-xs font-bold ${state.theme===t.id?'clay-cobalt':'clay-well'}">${t.id==='ios-glass'?'🫧':'🌌'} ${t.lbl}</button>`).join('')}
             </div>
-            <div class="grid grid-cols-3 gap-1.5">
-              ${THEME_LIST.filter((t) => t.family === 'wedge').map((t)=>`<button onclick="applyTheme('${t.id}'); openSettings();" class="tactile-btn py-2 rounded-xl text-[11px] font-bold ${state.theme===t.id?'clay-cobalt':'clay-well'}">${t.lbl.replace('Wedge ','')}</button>`).join('')}
+            <div class="grid grid-cols-2 gap-1.5">
+              ${THEME_LIST.filter((t) => t.family === 'porcelain').map((t)=>`<button onclick="applyTheme('${t.id}'); openSettings();" class="tactile-btn py-2 rounded-xl text-xs font-bold ${state.theme===t.id?'clay-emerald':'clay-well'}">${t.id==='porcelain'?'🏛️':'🖤'} ${t.lbl}</button>`).join('')}
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              ${THEME_LIST.filter((t) => t.family === 'wedge').map((t)=>`<button onclick="applyTheme('${t.id}'); openSettings();" class="tactile-btn py-2 rounded-xl text-xs font-bold ${state.theme===t.id?'clay-violet':'clay-well'}">💎 ${t.lbl}</button>`).join('')}
             </div>
           </div>
 
@@ -3611,7 +4221,7 @@
 
     window.addEventListener('DOMContentLoaded', async () => {
       registerServiceWorker();
-      applyTheme(localStorage.getItem('mn_theme_pref') || 'porcelain', false);
+      applyTheme(localStorage.getItem('mn_theme_pref') || 'ios-glass', false);
       updateAuthDial();
       document.getElementById('splash-logo').innerHTML = getMNLogoSVG(true);
       document.getElementById('sidebar-logo').innerHTML = getMNLogoSVG(false);
