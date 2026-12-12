@@ -590,26 +590,7 @@
       box-shadow: var(--well-shadow);
       border-radius: 14px;
     }
-    [data-theme="ios-glass"] .mobile-bottom-nav {
-      background: rgba(255, 255, 255, 0.58) !important;
-      backdrop-filter: blur(34px) saturate(225%) !important;
-      -webkit-backdrop-filter: blur(34px) saturate(225%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.84) !important;
-      border-radius: 30px !important;
-      box-shadow:
-        0 2px 0 0 rgba(255, 255, 255, 0.92) inset,
-        0 14px 36px -6px rgba(15, 23, 42, 0.18) !important;
-    }
-    [data-theme="ios-glass-dark"] .mobile-bottom-nav {
-      background: rgba(20, 26, 42, 0.62) !important;
-      backdrop-filter: blur(34px) saturate(210%) !important;
-      -webkit-backdrop-filter: blur(34px) saturate(210%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.18) !important;
-      border-radius: 30px !important;
-      box-shadow:
-        0 1.5px 0 0 rgba(255, 255, 255, 0.24) inset,
-        0 16px 40px rgba(0, 0, 0, 0.55) !important;
-    }
+    /* Mobile bottom nav glass shell handled by .lg-dock-shell */
     [data-theme="ios-glass"] .porc-submit,
     [data-theme="ios-glass-dark"] .porc-submit { color: #ffffff; }
     [data-theme="ios-glass-dark"] select option { background: #101726; color: #F8FAFC; }
@@ -628,6 +609,241 @@
       [data-theme="ios-glass"] .mobile-bottom-nav { background: rgba(255, 255, 255, 0.96); backdrop-filter: none; }
       [data-theme="ios-glass-dark"] .wedge-card,
       [data-theme="ios-glass-dark"] .mobile-bottom-nav { background: rgba(15, 23, 42, 0.96); backdrop-filter: none; }
+    }
+
+
+    /* =========================================================================
+       1E. APPLE iOS 26 LIQUID GLASS MAGNIFYING LOUPE BOTTOM DOCK
+       ========================================================================= */
+    .mobile-bottom-nav {
+      position: fixed;
+      height: 64px;
+      padding: 0 !important;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .lg-dock-shell {
+      position: absolute; inset: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(30px) saturate(220%);
+      -webkit-backdrop-filter: blur(30px) saturate(220%);
+      border: 1px solid rgba(255, 255, 255, 0.90);
+      box-shadow:
+        0 2px 0 0 rgba(255, 255, 255, 0.96) inset,
+        0 -1px 0 0 rgba(15, 23, 42, 0.06) inset,
+        0 12px 32px -6px rgba(15, 23, 42, 0.16),
+        0 2px 8px rgba(15, 23, 42, 0.06);
+      pointer-events: none;
+      z-index: 0;
+    }
+    [data-theme="ios-glass-dark"] .lg-dock-shell,
+    [data-theme="porcelain-dark"] .lg-dock-shell,
+    [data-theme="obsidian"] .lg-dock-shell {
+      background: rgba(20, 26, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.17);
+      box-shadow:
+        0 1.5px 0 0 rgba(255, 255, 255, 0.24) inset,
+        0 -1px 0 0 rgba(0, 0, 0, 0.35) inset,
+        0 16px 38px rgba(0, 0, 0, 0.56);
+    }
+
+    .lg-dock-track {
+      position: relative;
+      width: 100%; height: 100%;
+      z-index: 1;
+    }
+
+    /* Base Tab Layer (Normal Scale, Neutral Ink) */
+    .lg-tabs-base {
+      position: relative; z-index: 1;
+      display: flex; align-items: stretch;
+      width: 100%; height: 100%;
+      padding: 0 4px;
+    }
+    .lg-tab-item {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2px;
+      background: transparent; border: 0; padding: 0;
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: opacity 0.18s ease, color 0.18s ease;
+    }
+    .lg-tab-item svg {
+      width: 21px; height: 21px;
+      flex-shrink: 0;
+    }
+    .lg-tab-item span {
+      font-size: 9.5px; font-weight: 700;
+      line-height: 1.05; letter-spacing: -0.01em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      max-width: 100%; padding: 0 2px;
+    }
+    .lg-tabs-base .lg-tab-item.is-active-rest {
+      opacity: 0;
+    }
+
+    /* Gliding Liquid Glass Magnifying Loupe Bubble */
+    .lg-loupe {
+      position: absolute;
+      top: 5px; left: 0;
+      height: calc(100% - 10px);
+      border-radius: 999px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 8;
+      transform-origin: center center;
+      will-change: transform;
+      /* Resting translucent pill */
+      background: rgba(0, 122, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 1.5px 0 0 rgba(255, 255, 255, 0.90) inset,
+        0 2px 10px rgba(0, 122, 255, 0.10);
+      transition: background 0.22s ease, box-shadow 0.24s ease, border-color 0.22s ease;
+    }
+    [data-theme="ios-glass-dark"] .lg-loupe,
+    [data-theme="porcelain-dark"] .lg-loupe,
+    [data-theme="obsidian"] .lg-loupe {
+      background: rgba(10, 132, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.30) inset,
+        0 4px 14px rgba(10, 132, 255, 0.24);
+    }
+
+    /* Active Liquid Motion State (Bloomed 3D Refractive Glass Droplet!) */
+    .lg-loupe.is-liquid {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.76) 0%,
+        rgba(240, 248, 255, 0.56) 52%,
+        rgba(225, 240, 255, 0.70) 100%
+      );
+      backdrop-filter: blur(12px) saturate(235%) brightness(1.06);
+      -webkit-backdrop-filter: blur(12px) saturate(235%) brightness(1.06);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 2.5px 4px 0 rgba(255, 255, 255, 0.98) inset,
+        0 -2.5px 5px 0 rgba(0, 122, 255, 0.18) inset,
+        0 14px 30px -4px rgba(15, 23, 42, 0.22),
+        0 4px 14px rgba(0, 122, 255, 0.18);
+    }
+    [data-theme="ios-glass-dark"] .lg-loupe.is-liquid,
+    [data-theme="porcelain-dark"] .lg-loupe.is-liquid,
+    [data-theme="obsidian"] .lg-loupe.is-liquid {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(38, 54, 88, 0.62) 52%,
+        rgba(26, 42, 74, 0.72) 100%
+      );
+      backdrop-filter: blur(14px) saturate(240%) brightness(1.12);
+      -webkit-backdrop-filter: blur(14px) saturate(240%) brightness(1.12);
+      border: 1px solid rgba(255, 255, 255, 0.44);
+      box-shadow:
+        0 2px 3px 0 rgba(255, 255, 255, 0.46) inset,
+        0 -2px 5px 0 rgba(56, 189, 248, 0.28) inset,
+        0 16px 34px rgba(0, 0, 0, 0.62),
+        0 4px 18px rgba(10, 132, 255, 0.30);
+    }
+
+    /* Subtle Prismatic Edge Dispersion Rim */
+    .lg-loupe::before {
+      content: "";
+      position: absolute; inset: 0;
+      border-radius: inherit; padding: 1.5px;
+      background: linear-gradient(125deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(56, 189, 248, 0.45) 35%,
+        rgba(167, 139, 250, 0.35) 68%,
+        rgba(255, 255, 255, 0.85) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: destination-out; mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 3; pointer-events: none;
+    }
+    .lg-loupe.is-liquid::before { opacity: 1; }
+
+    /* Curved Specular Glass Dome Reflection */
+    .lg-loupe::after {
+      content: "";
+      position: absolute;
+      top: 2px; left: 10%; right: 10%; height: 42%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0) 100%);
+      opacity: 0.35;
+      transition: opacity 0.22s ease;
+      z-index: 4; pointer-events: none;
+    }
+    .lg-loupe.is-liquid::after { opacity: 0.95; }
+
+    /* Cloned Magnified Vibrant-Blue Layer Inside the Glass Loupe */
+    .lg-tabs-lens {
+      position: absolute;
+      top: -5px; left: 0;
+      height: 64px;
+      display: flex; align-items: stretch;
+      padding: 0 4px;
+      z-index: 2;
+      will-change: transform;
+      pointer-events: none;
+    }
+    .lg-tabs-lens .lg-tab-item {
+      color: #007AFF;
+    }
+    .lg-tabs-lens .lg-tab-item svg .svg-accent-fill {
+      fill: rgba(0, 122, 255, 0.18);
+    }
+    [data-theme="ios-glass-dark"] .lg-tabs-lens .lg-tab-item,
+    [data-theme="porcelain-dark"] .lg-tabs-lens .lg-tab-item,
+    [data-theme="obsidian"] .lg-tabs-lens .lg-tab-item {
+      color: #409CFF;
+    }
+    [data-theme="ios-glass-dark"] .lg-tabs-lens .lg-tab-item svg .svg-accent-fill,
+    [data-theme="porcelain-dark"] .lg-tabs-lens .lg-tab-item svg .svg-accent-fill,
+    [data-theme="obsidian"] .lg-tabs-lens .lg-tab-item svg .svg-accent-fill {
+      fill: rgba(64, 156, 255, 0.26);
+    }
+
+    /* Floating Detached iOS 26 Liquid Glass "+" Quick-Add Orb */
+    .mobile-quick-fab {
+      position: fixed;
+      right: max(14px, env(safe-area-inset-right, 0px));
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
+      z-index: 42;
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(145deg, rgba(0, 122, 255, 0.88), rgba(56, 155, 255, 0.82));
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      color: #ffffff;
+      box-shadow:
+        0 2px 0 0 rgba(255, 255, 255, 0.55) inset,
+        0 12px 26px -4px rgba(0, 122, 255, 0.48),
+        0 4px 10px rgba(15, 23, 42, 0.14);
+    }
+    @media (min-width: 960px) {
+      body:not(.iphone-preview) .mobile-quick-fab { display: none !important; }
+    }
+    body.iphone-preview .mobile-quick-fab {
+      position: absolute !important;
+      right: 14px !important;
+      bottom: 86px !important;
     }
 
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -1285,8 +1501,13 @@
       <div id="screen-root" class="tab-reveal"></div>
     </main>
 
-    <!-- MOBILE FLOATING FROSTED WEDGE BOTTOM TAB BAR WITH CENTER ELEVATED "+" -->
-    <nav id="mobile-bottom-nav" class="mobile-bottom-nav wedge-card fixed z-40 items-center justify-between px-1.5 py-1.5 rounded-[26px]"></nav>
+    <!-- FLOATING DETACHED iOS 26 LIQUID GLASS "+" QUICK-ADD ORB (MOBILE) -->
+    <button id="mobile-quick-fab" onclick="openQuickAdd('expense')" class="mobile-quick-fab tactile-btn" aria-label="Quick Add Entry" title="Quick Add">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+
+    <!-- MOBILE FLOATING iOS 26 LIQUID GLASS MAGNIFYING LOUPE DOCK -->
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav fixed z-40" aria-label="Primary Navigation"></nav>
   </div>
 
   <!-- UNIVERSAL BOTTOM SHEET / MODAL -->
@@ -2078,6 +2299,7 @@
       document.querySelectorAll('.sound-btn').forEach((b) => b.textContent = state.soundOn ? '🔊' : '🔇');
       checkIosInstallHint();
       renderAll();
+      requestAnimationFrame(() => lgMeasure(true));
     }
     async function pullCloudState(silent = false) {
       if (!supa || !currentUser) return;
@@ -4137,35 +4359,258 @@
        13. NAVIGATION, RENDER LOOP & BOOT
        ========================================================================= */
     const NAV = [
-      { id:'overview',  lbl:'Overview', ic:'🏠' },
-      { id:'ledger',    lbl:'Ledger',   ic:'🧾' },
-      { id:'duty',      lbl:'Duty/Pay', ic:'🚗' },
-      { id:'liability', lbl:'Liability',ic:'🤝' },
-      { id:'trading',   lbl:'Trading',  ic:'📈' },
-      { id:'wallets',   lbl:'Home INR', ic:'✈️' },
+      { id:'overview',  lbl:'Overview', ic:'🏠',
+        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="svg-accent-fill" fill="none" d="M3.5 10.6L12 3.8l8.5 6.8V19a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-8.4z"/><path d="M9.5 21v-6.5h5V21"/></svg>' },
+      { id:'ledger',    lbl:'Ledger',   ic:'🧾',
+        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect class="svg-accent-fill" fill="none" x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></svg>' },
+      { id:'duty',      lbl:'Duty/Pay', ic:'🚗',
+        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="svg-accent-fill" fill="none" d="M5 14l1.5-5.2A2.5 2.5 0 0 1 8.9 7h6.2a2.5 2.5 0 0 1 2.4 1.8L19 14v4.5a1.5 1.5 0 0 1-1.5 1.5H16a1.5 1.5 0 0 1-1.5-1.5V18h-5v.5A1.5 1.5 0 0 1 8 20H6.5A1.5 1.5 0 0 1 5 18.5V14z"/><circle cx="8" cy="14.2" r="1.1" fill="currentColor"/><circle cx="16" cy="14.2" r="1.1" fill="currentColor"/></svg>' },
+      { id:'liability', lbl:'Liability',ic:'🤝',
+        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="svg-accent-fill" fill="none" d="M12 3l7.5 3.2v5.6c0 4.7-3.2 7.8-7.5 9.2-4.3-1.4-7.5-4.5-7.5-9.2V6.2L12 3z"/><path d="M9.2 12.2l1.9 1.9 3.8-4"/></svg>' },
+      { id:'trading',   lbl:'Trading',  ic:'📈',
+        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect class="svg-accent-fill" fill="none" x="3.5" y="4" width="17" height="16" rx="3"/><path d="M7.5 15l3-3.5 2.5 2 3.8-4.8"/><path d="M14.2 8.7h2.6v2.6"/></svg>' },
+      { id:'wallets',   lbl:'Home INR', ic:'✈️',
+        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="svg-accent-fill" fill="none" d="M21 4L3.8 11.2c-.9.4-.8 1.6.1 1.9l4.8 1.5 2 5.2c.3.9 1.5 1 2 .2l2.6-3.7 4.4 2.4c.8.4 1.8-.1 1.9-1L22.5 5.3c.1-1-.7-1.6-1.5-1.3z"/><path d="M9 14.5L21 4"/></svg>' },
     ];
 
-    function setTab(t) { activeTab = t; renderNav(); renderScreen(); }
+    /* =========================================================================
+       13B. APPLE iOS 26 LIQUID GLASS MAGNIFYING LOUPE SPRING-PHYSICS ENGINE
+       ========================================================================= */
+    const lgDock = {
+      mounted: false,
+      W: 0, slotW: 0, pillW: 0, padX: 4,
+      curX: 0, targetX: 0, velX: 0,
+      curSX: 1, targetSX: 1, velSX: 0,
+      curSY: 1, targetSY: 1, velSY: 0,
+      isDragging: false, dragMoved: false, startClientX: 0,
+      hoverIdx: 0, lastTickIdx: -1,
+      glideUntil: 0, rafId: null,
+    };
+
+    function lgActiveIdx() {
+      const i = NAV.findIndex((n) => n.id === activeTab);
+      return i >= 0 ? i : 0;
+    }
+
+    function lgSlotX(idx) {
+      const center = lgDock.padX + (idx + 0.5) * lgDock.slotW;
+      return Math.max(3, Math.min(lgDock.W - lgDock.pillW - 3, center - lgDock.pillW / 2));
+    }
+
+    function lgMeasure(snapImmediate = false) {
+      const nav = document.getElementById('mobile-bottom-nav');
+      const loupe = document.getElementById('lg-loupe');
+      const lens = document.getElementById('lg-tabs-lens');
+      if (!nav || !loupe || !lens) return;
+      const rect = nav.getBoundingClientRect();
+      if (rect.width < 40) return;
+      lgDock.W = rect.width;
+      lgDock.slotW = (rect.width - lgDock.padX * 2) / NAV.length;
+      lgDock.pillW = Math.min(lgDock.slotW + 8, rect.width / NAV.length + 6);
+      loupe.style.width = lgDock.pillW.toFixed(2) + 'px';
+      lens.style.width = rect.width.toFixed(2) + 'px';
+      const idx = lgActiveIdx();
+      lgDock.targetX = lgSlotX(idx);
+      if (snapImmediate || lgDock.curX === 0 && idx > 0) {
+        lgDock.curX = lgDock.targetX;
+        lgDock.velX = 0;
+        lgApplyFrame();
+      }
+    }
+
+    function lgSyncBaseHighlight() {
+      const base = document.getElementById('lg-tabs-base');
+      if (!base) return;
+      const showRestHide = !lgDock.isDragging && performance.now() > lgDock.glideUntil;
+      const actIdx = lgActiveIdx();
+      base.querySelectorAll('.lg-tab-item').forEach((el, i) => {
+        el.classList.toggle('is-active-rest', showRestHide && i === actIdx);
+      });
+    }
+
+    function lgApplyFrame() {
+      const loupe = document.getElementById('lg-loupe');
+      const lens = document.getElementById('lg-tabs-lens');
+      if (!loupe || !lens) return;
+      const skew = Math.max(-2.6, Math.min(2.6, lgDock.velX * 0.085));
+      loupe.style.transform = `translate3d(${lgDock.curX.toFixed(2)}px, 0, 0) scale(${lgDock.curSX.toFixed(4)}, ${lgDock.curSY.toFixed(4)}) skewX(${skew.toFixed(2)}deg)`;
+      lens.style.transform = `translate3d(${(-lgDock.curX).toFixed(2)}px, 0, 0)`;
+    }
+
+    function lgStartLoop() {
+      if (lgDock.rafId) return;
+      const step = () => {
+        const now = performance.now();
+        const gliding = now < lgDock.glideUntil;
+        const activeLiquid = lgDock.isDragging || gliding;
+
+        const loupe = document.getElementById('lg-loupe');
+        if (loupe) loupe.classList.toggle('is-liquid', activeLiquid);
+
+        // Velocity-reactive liquid droplet stretch & bloom
+        const stretch = activeLiquid ? Math.min(0.18, Math.abs(lgDock.velX) * 0.0085) : 0;
+        lgDock.targetSX = activeLiquid ? (1.16 + stretch) : 1.0;
+        lgDock.targetSY = activeLiquid ? (1.26 - stretch * 0.42) : 1.0;
+
+        // Spring physics for X, scaleX, scaleY
+        const kX = lgDock.isDragging ? 0.34 : 0.22;
+        const dX = lgDock.isDragging ? 0.64 : 0.72;
+        lgDock.velX = (lgDock.velX + (lgDock.targetX - lgDock.curX) * kX) * dX;
+        lgDock.curX += lgDock.velX;
+
+        lgDock.velSX = (lgDock.velSX + (lgDock.targetSX - lgDock.curSX) * 0.24) * 0.68;
+        lgDock.curSX += lgDock.velSX;
+
+        lgDock.velSY = (lgDock.velSY + (lgDock.targetSY - lgDock.curSY) * 0.24) * 0.68;
+        lgDock.curSY += lgDock.velSY;
+
+        lgApplyFrame();
+        lgSyncBaseHighlight();
+
+        const settled = !activeLiquid
+          && Math.abs(lgDock.targetX - lgDock.curX) < 0.15 && Math.abs(lgDock.velX) < 0.08
+          && Math.abs(lgDock.targetSX - lgDock.curSX) < 0.003 && Math.abs(lgDock.velSX) < 0.002
+          && Math.abs(lgDock.targetSY - lgDock.curSY) < 0.003 && Math.abs(lgDock.velSY) < 0.002;
+
+        if (settled) {
+          lgDock.curX = lgDock.targetX; lgDock.velX = 0;
+          lgDock.curSX = 1; lgDock.curSY = 1; lgDock.velSX = 0; lgDock.velSY = 0;
+          lgApplyFrame();
+          lgSyncBaseHighlight();
+          lgDock.rafId = null;
+        } else {
+          lgDock.rafId = requestAnimationFrame(step);
+        }
+      };
+      lgDock.rafId = requestAnimationFrame(step);
+    }
+
+    function lgGlideToIndex(idx, animateBloom = true) {
+      lgMeasure(false);
+      if (!lgDock.W) return;
+      const newX = lgSlotX(idx);
+      const dist = Math.abs(newX - lgDock.curX);
+      lgDock.targetX = newX;
+      if (animateBloom && dist > 4) {
+        lgDock.glideUntil = performance.now() + 310;
+      }
+      lgStartLoop();
+    }
+
+    function initLiquidDock() {
+      const nav = document.getElementById('mobile-bottom-nav');
+      if (!nav || lgDock.mounted) return;
+      lgDock.mounted = true;
+
+      const itemsMarkup = NAV.map((n, i) => `
+        <button type="button" class="lg-tab-item" data-tab="${n.id}" data-idx="${i}" aria-label="${n.lbl}">
+          ${n.svg}
+          <span>${n.lbl}</span>
+        </button>
+      `).join('');
+
+      nav.innerHTML = `
+        <div class="lg-dock-shell" aria-hidden="true"></div>
+        <div class="lg-dock-track">
+          <div id="lg-tabs-base" class="lg-tabs-base">${itemsMarkup}</div>
+          <div id="lg-loupe" class="lg-loupe" aria-hidden="true">
+            <div id="lg-tabs-lens" class="lg-tabs-lens">${itemsMarkup}</div>
+          </div>
+        </div>
+      `;
+
+      const idxFromClientX = (clientX) => {
+        const rect = nav.getBoundingClientRect();
+        const relX = Math.max(0, Math.min(rect.width - 1, clientX - rect.left));
+        return Math.max(0, Math.min(NAV.length - 1, Math.floor((relX - lgDock.padX) / Math.max(1, lgDock.slotW))));
+      };
+
+      const targetFromClientX = (clientX) => {
+        const rect = nav.getBoundingClientRect();
+        const relX = clientX - rect.left;
+        return Math.max(3, Math.min(lgDock.W - lgDock.pillW - 3, relX - lgDock.pillW / 2));
+      };
+
+      nav.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        lgMeasure(false);
+        if (!lgDock.W) return;
+        lgDock.isDragging = true;
+        lgDock.dragMoved = false;
+        lgDock.startClientX = e.clientX;
+        const idx = idxFromClientX(e.clientX);
+        lgDock.hoverIdx = idx;
+        lgDock.lastTickIdx = idx;
+        lgDock.targetX = targetFromClientX(e.clientX);
+        try { nav.setPointerCapture(e.pointerId); } catch {}
+        playClick();
+        lgStartLoop();
+      });
+
+      nav.addEventListener('pointermove', (e) => {
+        if (!lgDock.isDragging) return;
+        if (Math.abs(e.clientX - lgDock.startClientX) > 6) lgDock.dragMoved = true;
+        lgDock.targetX = targetFromClientX(e.clientX);
+        const idx = idxFromClientX(e.clientX);
+        if (idx !== lgDock.lastTickIdx) {
+          lgDock.lastTickIdx = idx;
+          lgDock.hoverIdx = idx;
+          playClick();
+        }
+        lgStartLoop();
+      });
+
+      const finishPointer = (e) => {
+        if (!lgDock.isDragging) return;
+        lgDock.isDragging = false;
+        try { nav.releasePointerCapture(e.pointerId); } catch {}
+        const idx = idxFromClientX(e.clientX);
+        const targetId = NAV[idx].id;
+        lgDock.targetX = lgSlotX(idx);
+        lgDock.glideUntil = performance.now() + (lgDock.dragMoved ? 90 : 260);
+        if (targetId !== activeTab) {
+          activeTab = targetId;
+          renderDesktopNav();
+          renderScreen();
+        }
+        lgStartLoop();
+      };
+
+      nav.addEventListener('pointerup', finishPointer);
+      nav.addEventListener('pointercancel', finishPointer);
+
+      if (window.ResizeObserver) {
+        new ResizeObserver(() => lgMeasure(true)).observe(nav);
+      }
+      window.addEventListener('resize', () => lgMeasure(true));
+      requestAnimationFrame(() => { lgMeasure(true); lgSyncBaseHighlight(); });
+    }
+
+    function renderDesktopNav() {
+      document.getElementById('desktop-nav').innerHTML = NAV.map((n) => `
+        <button onclick="setTab('${n.id}')" class="tactile-btn flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-bold ${activeTab === n.id ? 'clay-cobalt' : 'text-sub hover:bg-black/5'}">
+          <span class="w-5 h-5 inline-flex items-center justify-center flex-shrink-0">${n.svg}</span><span class="sb-hide truncate">${n.lbl}</span>
+        </button>
+      `).join('');
+    }
+
+    function setTab(t) {
+      activeTab = t;
+      renderNav();
+      renderScreen();
+    }
     function shiftSelectedMonth(d) { state.selectedMonth = shiftMonth(state.selectedMonth, d); renderAll(); }
-    function toggleIphonePreview() { document.body.classList.toggle('iphone-preview'); }
+    function toggleIphonePreview() {
+      document.body.classList.toggle('iphone-preview');
+      setTimeout(() => lgMeasure(true), 60);
+    }
     function dismissSplash() { document.getElementById('splash-screen').classList.add('lift'); }
     function replaySplash() { closeSheet(); const s = document.getElementById('splash-screen'); s.classList.remove('lift'); document.getElementById('splash-logo').innerHTML = getMNLogoSVG(true); setTimeout(dismissSplash, 1100); }
 
     function renderNav() {
-      document.getElementById('desktop-nav').innerHTML = NAV.map((n) => `
-        <button onclick="setTab('${n.id}')" class="tactile-btn flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-bold ${activeTab === n.id ? 'clay-cobalt' : 'text-sub hover:bg-black/5'}">
-          <span class="text-base">${n.ic}</span><span class="sb-hide truncate">${n.lbl}</span>
-        </button>
-      `).join('');
-
-      // Mobile bottom bar with 3 left tabs + center elevated "+" + 3 right tabs
-      const left3 = NAV.slice(0, 3), right3 = NAV.slice(3, 6);
-      const btnHtml = (n) => `<button onclick="setTab('${n.id}')" class="tactile-btn flex-1 flex flex-col items-center justify-center py-1 rounded-2xl ${activeTab === n.id ? 'clay-cobalt' : 'text-muted'}"><span class="text-sm leading-none">${n.ic}</span><span class="text-[9px] font-bold mt-0.5 truncate">${n.lbl}</span></button>`;
-      document.getElementById('mobile-bottom-nav').innerHTML = `
-        ${left3.map(btnHtml).join('')}
-        <button onclick="openQuickAdd('expense')" class="clay-cobalt tactile-btn -mt-6 mx-1 w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-extrabold flex-shrink-0 border-2 border-white shadow-xl" aria-label="Quick Add">＋</button>
-        ${right3.map(btnHtml).join('')}
-      `;
+      renderDesktopNav();
+      initLiquidDock();
+      lgGlideToIndex(lgActiveIdx(), true);
     }
 
     function renderScreen() {
