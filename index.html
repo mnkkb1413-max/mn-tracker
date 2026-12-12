@@ -1236,13 +1236,349 @@
     button, .tactile-btn { touch-action: manipulation; -webkit-touch-callout: none; }
     .app-root.auth-hidden { display: none !important; }
 
+
+    /* =========================================================================
+       1F. v6 ULTRA-SMOOTH 120FPS CURVED WEDGE MATTE-GLASS & ART WALLPAPER ENGINE
+       ========================================================================= */
+    /* Fixed GPU-Cached Artistic Wallpaper + Half-Visible Matte Frost Veil */
+    .app-wallpaper {
+      position: fixed; inset: 0; z-index: 0;
+      pointer-events: none;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform: translateZ(0);
+    }
+    .app-matte-veil {
+      position: fixed; inset: 0; z-index: 0;
+      pointer-events: none;
+      /* Half-visible matte glass veil so the artwork glows softly behind cards */
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.32), transparent 55%),
+        linear-gradient(180deg, rgba(244, 247, 253, 0.44) 0%, rgba(236, 241, 250, 0.50) 100%);
+      transform: translateZ(0);
+    }
+    [data-theme="ios-glass-dark"] .app-matte-veil,
+    [data-theme="porcelain-dark"] .app-matte-veil,
+    [data-theme="obsidian"] .app-matte-veil {
+      background:
+        radial-gradient(circle at 25% 15%, rgba(56, 189, 248, 0.08), transparent 55%),
+        linear-gradient(180deg, rgba(8, 12, 22, 0.56) 0%, rgba(8, 12, 22, 0.68) 100%);
+    }
+    [data-theme="porcelain"] .app-matte-veil {
+      background: linear-gradient(180deg, rgba(238, 234, 226, 0.66), rgba(232, 228, 220, 0.72));
+    }
+    /* Kill heavy 95px animated blur blobs for instant 120fps iPhone performance */
+    .aura-layer { display: none !important; }
+    body.iphone-preview .app-wallpaper,
+    body.iphone-preview .app-matte-veil { display: none !important; }
+
+    /* Stop heavy infinite animations that cause mobile scroll/tap jank */
+    .shimmer-text { animation: none !important; }
+    .sheen-bar::after { display: none !important; }
+    .wedge-card::after { display: none !important; }
+
+    /* Extra-Curved Sculpted Matte Wedge-Glass Cards with Clear Colorful Borders */
+    [data-theme="ios-glass"] .wedge-card,
+    [data-theme="chromatic"] .wedge-card,
+    [data-theme="prism"] .wedge-card {
+      background: linear-gradient(148deg, rgba(255, 255, 255, 0.64) 0%, rgba(255, 255, 255, 0.48) 100%);
+      backdrop-filter: blur(12px) saturate(165%);
+      -webkit-backdrop-filter: blur(12px) saturate(165%);
+      border: 1.75px solid rgba(255, 255, 255, 0.86);
+      border-radius: 30px 14px 30px 30px;
+      box-shadow:
+        0 1.5px 0 0 rgba(255, 255, 255, 0.94) inset,
+        0 10px 26px -10px rgba(15, 23, 42, 0.14);
+      contain: layout style;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    [data-theme="ios-glass-dark"] .wedge-card,
+    [data-theme="obsidian"] .wedge-card {
+      background: linear-gradient(148deg, rgba(24, 34, 58, 0.56) 0%, rgba(16, 22, 38, 0.44) 100%);
+      backdrop-filter: blur(12px) saturate(165%);
+      -webkit-backdrop-filter: blur(12px) saturate(165%);
+      border: 1.75px solid rgba(148, 197, 255, 0.28);
+      border-radius: 30px 14px 30px 30px;
+      box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.24) inset,
+        0 12px 30px -8px rgba(0, 0, 0, 0.48);
+      contain: layout style;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    [data-theme="porcelain"] .wedge-card,
+    [data-theme="porcelain-dark"] .wedge-card {
+      border-radius: 30px 14px 30px 30px;
+      contain: layout style;
+    }
+
+    /* Crisp Colorful Iridescent Wedge Border Rim (Clear & Distinct on Every Card!) */
+    [data-theme="ios-glass"] .wedge-card::before,
+    [data-theme="ios-glass-dark"] .wedge-card::before,
+    [data-theme="chromatic"] .wedge-card::before,
+    [data-theme="prism"] .wedge-card::before,
+    [data-theme="obsidian"] .wedge-card::before {
+      content: "";
+      position: absolute; inset: 0; width: auto; height: auto;
+      border-radius: inherit; padding: 1.8px;
+      background: linear-gradient(135deg,
+        rgba(37, 99, 235, 0.62) 0%,
+        rgba(16, 185, 129, 0.54) 36%,
+        rgba(245, 158, 11, 0.48) 70%,
+        rgba(124, 58, 237, 0.58) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: destination-out; mask-composite: exclude;
+      pointer-events: none;
+    }
+    /* Semantic Colored Wedge Borders for Key Cards */
+    .wedge-rim-emerald::before {
+      background: linear-gradient(135deg, rgba(16,185,129,0.85), rgba(52,211,153,0.45), rgba(6,182,212,0.72)) !important;
+    }
+    .wedge-rim-amber::before {
+      background: linear-gradient(135deg, rgba(245,158,11,0.88), rgba(251,146,60,0.45), rgba(234,88,12,0.72)) !important;
+    }
+    .wedge-rim-cobalt::before {
+      background: linear-gradient(135deg, rgba(0,122,255,0.85), rgba(56,189,248,0.48), rgba(99,102,241,0.76)) !important;
+    }
+    .wedge-rim-violet::before {
+      background: linear-gradient(135deg, rgba(124,58,237,0.82), rgba(236,72,153,0.45), rgba(59,130,246,0.74)) !important;
+    }
+    .wedge-rim-rose::before {
+      background: linear-gradient(135deg, rgba(244,63,94,0.88), rgba(251,113,133,0.50), rgba(249,115,22,0.75)) !important;
+    }
+
+    /* Extra-Curved Obsidian Hero Wedge with Luminous Prism Border */
+    .wedge-obsidian {
+      position: relative;
+      border-radius: 34px 16px 34px 34px !important;
+      background: linear-gradient(142deg, rgba(14, 21, 38, 0.88) 0%, rgba(22, 34, 62, 0.82) 100%);
+      backdrop-filter: blur(14px) saturate(170%);
+      -webkit-backdrop-filter: blur(14px) saturate(170%);
+      border: 1.8px solid rgba(96, 165, 250, 0.42);
+      box-shadow:
+        0 1.5px 0 0 rgba(255, 255, 255, 0.28) inset,
+        0 16px 36px -12px rgba(8, 15, 34, 0.52);
+    }
+
+    /* ZERO Nested Backdrop-Filter Inside Inner Wells/Inputs -> 5x Faster iOS Scroll! */
+    [data-theme="ios-glass"] .clay-well,
+    [data-theme="ios-glass"] .clay-input {
+      background: rgba(255, 255, 255, 0.56) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 1.2px solid rgba(255, 255, 255, 0.82) !important;
+      border-radius: 22px 11px 22px 22px !important;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.88) inset, 0 2px 8px rgba(15,23,42,0.04) !important;
+    }
+    [data-theme="ios-glass-dark"] .clay-well,
+    [data-theme="ios-glass-dark"] .clay-input {
+      background: rgba(255, 255, 255, 0.08) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 1.2px solid rgba(255, 255, 255, 0.14) !important;
+      border-radius: 22px 11px 22px 22px !important;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.14) inset !important;
+    }
+
+    /* Curved Matte-Glass Quick Action Wedge Tiles (Colorful Borders + Vibrant Glass Icons) */
+    .qa-wedge {
+      position: relative;
+      border-radius: 24px 12px 24px 24px;
+      padding: 12px 8px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      backdrop-filter: blur(10px) saturate(165%);
+      -webkit-backdrop-filter: blur(10px) saturate(165%);
+      border: 1.7px solid var(--qa-rim, rgba(255,255,255,0.8));
+      background: var(--qa-bg, rgba(255,255,255,0.58));
+      color: var(--ink-1);
+      box-shadow: 0 1.5px 0 rgba(255,255,255,0.85) inset, 0 8px 20px -8px var(--qa-glow, rgba(15,23,42,0.15));
+    }
+    [data-theme="ios-glass-dark"] .qa-wedge,
+    [data-theme="porcelain-dark"] .qa-wedge,
+    [data-theme="obsidian"] .qa-wedge {
+      background: var(--qa-bg-dark, rgba(255,255,255,0.10));
+      color: #F8FAFC;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.22) inset, 0 10px 22px -8px rgba(0,0,0,0.45);
+    }
+    .qa-icon-orb {
+      width: 34px; height: 34px;
+      border-radius: 14px 8px 14px 14px;
+      display: flex; align-items: center; justify-content: center;
+      color: #ffffff;
+      background: var(--qa-orb);
+      box-shadow: 0 1.5px 0 rgba(255,255,255,0.45) inset, 0 6px 14px -4px var(--qa-glow);
+    }
+    .qa-wedge span { font-size: 11px; font-weight: 800; letter-spacing: -0.01em; }
+
+    /* Header Icon Glass Buttons (High Contrast + Never Clipping Notification Badge) */
+    .hdr-glass-btn {
+      width: 34px; height: 34px;
+      border-radius: 14px 8px 14px 14px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.70);
+      border: 1.4px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 1.5px 0 rgba(255,255,255,0.95) inset, 0 4px 12px rgba(15,23,42,0.09);
+      overflow: visible !important;
+      flex-shrink: 0;
+    }
+    [data-theme="ios-glass-dark"] .hdr-glass-btn,
+    [data-theme="porcelain-dark"] .hdr-glass-btn,
+    [data-theme="obsidian"] .hdr-glass-btn {
+      background: rgba(30, 41, 66, 0.72);
+      border: 1.4px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.22) inset, 0 6px 14px rgba(0,0,0,0.4);
+    }
+
+    /* Fix Bottom Overlap: Soft Frosted Bottom Apron Under Floating Dock */
+    .ios-bottom-scrim {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      height: calc(env(safe-area-inset-bottom, 0px) + 92px);
+      z-index: 35; pointer-events: none;
+      background: linear-gradient(180deg, rgba(233, 238, 247, 0) 0%, rgba(233, 238, 247, 0.78) 48%, rgba(233, 238, 247, 0.96) 100%);
+    }
+    [data-theme="ios-glass-dark"] .ios-bottom-scrim,
+    [data-theme="porcelain-dark"] .ios-bottom-scrim,
+    [data-theme="obsidian"] .ios-bottom-scrim {
+      background: linear-gradient(180deg, rgba(8, 12, 21, 0) 0%, rgba(8, 12, 21, 0.80) 50%, rgba(8, 12, 21, 0.96) 100%);
+    }
+    [data-theme="porcelain"] .ios-bottom-scrim {
+      background: linear-gradient(180deg, rgba(236, 232, 224, 0) 0%, rgba(236, 232, 224, 0.82) 50%, rgba(236, 232, 224, 0.96) 100%);
+    }
+    @media (min-width: 960px) {
+      body:not(.iphone-preview) .ios-bottom-scrim { display: none !important; }
+    }
+    body.iphone-preview .ios-bottom-scrim { display: none !important; }
+
+    /* Fix Floating "+" Quick-Add Orb (MUST override .tactile-btn { position: relative }!) */
+    #mobile-quick-fab.mobile-quick-fab {
+      position: fixed !important;
+      right: max(14px, env(safe-area-inset-right, 0px)) !important;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 86px) !important;
+      z-index: 46 !important;
+      width: 52px; height: 52px;
+      border-radius: 22px 11px 22px 22px !important;
+      background: linear-gradient(145deg, rgba(0, 122, 255, 0.92), rgba(99, 102, 241, 0.90)) !important;
+      border: 1.8px solid rgba(255, 255, 255, 0.82) !important;
+      box-shadow:
+        0 2px 0 0 rgba(255, 255, 255, 0.65) inset,
+        0 12px 28px -4px rgba(0, 122, 255, 0.50),
+        0 4px 12px rgba(15, 23, 42, 0.16) !important;
+    }
+    body.iphone-preview #mobile-quick-fab.mobile-quick-fab {
+      position: absolute !important;
+      right: 14px !important;
+      bottom: 86px !important;
+    }
+
+    /* Extra Bottom Scroll Clearance So Cards Never Collide With Dock or "+" Orb */
+    @media (max-width: 959px) {
+      .main-workspace {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 12px) !important;
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 150px) !important;
+      }
+      .mobile-bottom-nav {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
+        height: 64px !important;
+      }
+    }
+
+    /* Colorful Dock Icons + Liquid Glass Magnifying Loupe Enhancement */
+    .lg-dock-shell {
+      border-radius: 30px 16px 30px 30px !important;
+      background: rgba(255, 255, 255, 0.72) !important;
+      backdrop-filter: blur(22px) saturate(210%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(210%) !important;
+      border: 1.7px solid rgba(255, 255, 255, 0.94) !important;
+    }
+    .lg-dock-shell::before {
+      content: "";
+      position: absolute; inset: 0; border-radius: inherit; padding: 1.7px;
+      background: linear-gradient(95deg, rgba(0,122,255,0.62), rgba(16,185,129,0.52), rgba(245,158,11,0.52), rgba(124,58,237,0.62));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: destination-out; mask-composite: exclude;
+      pointer-events: none;
+    }
+    [data-theme="ios-glass-dark"] .lg-dock-shell,
+    [data-theme="porcelain-dark"] .lg-dock-shell,
+    [data-theme="obsidian"] .lg-dock-shell {
+      background: rgba(18, 25, 42, 0.76) !important;
+      border: 1.6px solid rgba(255, 255, 255, 0.20) !important;
+    }
+    .lg-tabs-base .lg-tab-item { color: var(--tab-c, var(--ink-2)); opacity: 0.78; }
+    .lg-tabs-base .lg-tab-item span { color: var(--ink-2); }
+    .lg-tabs-base .lg-tab-item svg .svg-accent-fill { fill: var(--tab-bg, transparent); }
+    .lg-tabs-lens .lg-tab-item { color: var(--tab-c, #007AFF) !important; }
+    .lg-tabs-lens .lg-tab-item span { color: var(--tab-c, #007AFF) !important; font-weight: 800; }
+    .lg-tabs-lens .lg-tab-item svg .svg-accent-fill { fill: var(--tab-bg-strong, rgba(0, 122, 255, 0.22)) !important; }
+    .lg-loupe {
+      border-radius: 26px 12px 26px 26px !important;
+      background: var(--loupe-tint, rgba(0, 122, 255, 0.14)) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.88) !important;
+      /* No nested backdrop-filter inside dock -> 120fps silky dragging on iPhone! */
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .lg-loupe.is-liquid {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, var(--loupe-tint, rgba(235, 246, 255, 0.74)) 55%, rgba(255, 255, 255, 0.82) 100%) !important;
+      box-shadow:
+        0 2.5px 4px 0 rgba(255, 255, 255, 0.98) inset,
+        0 -2.5px 6px 0 var(--loupe-glow, rgba(0, 122, 255, 0.24)) inset,
+        0 14px 28px -4px rgba(15, 23, 42, 0.22),
+        0 4px 14px var(--loupe-glow, rgba(0, 122, 255, 0.22)) !important;
+    }
+    [data-theme="ios-glass-dark"] .lg-loupe.is-liquid,
+    [data-theme="porcelain-dark"] .lg-loupe.is-liquid,
+    [data-theme="obsidian"] .lg-loupe.is-liquid {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(30, 44, 78, 0.84) 55%, rgba(22, 34, 62, 0.88) 100%) !important;
+    }
+
+    /* GLOBAL LIQUID GLASS TOUCH DROPLET (Touch Anywhere = Silky Glass Lens Feel!) */
+    #global-glass-touch {
+      position: fixed;
+      top: 0; left: 0;
+      width: 82px; height: 82px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 160;
+      opacity: 0;
+      transform: translate3d(-200px, -200px, 0) scale(0.35);
+      background: radial-gradient(circle at 35% 28%,
+        rgba(255, 255, 255, 0.82) 0%,
+        rgba(224, 242, 254, 0.36) 44%,
+        rgba(167, 139, 250, 0.16) 72%,
+        rgba(255, 255, 255, 0) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.86);
+      box-shadow:
+        0 2px 4px rgba(255, 255, 255, 0.92) inset,
+        0 -2px 5px rgba(0, 122, 255, 0.22) inset,
+        0 8px 22px rgba(0, 122, 255, 0.18);
+      will-change: transform, opacity;
+    }
+    #global-glass-touch.bloom {
+      animation: glassTouchBloom 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes glassTouchBloom {
+      0%   { opacity: 0.92; transform: translate3d(var(--gx-tx), var(--gx-ty), 0) scale(0.32); }
+      45%  { opacity: 0.72; transform: translate3d(var(--gx-tx), var(--gx-ty), 0) scale(1.06); }
+      100% { opacity: 0;    transform: translate3d(var(--gx-tx), var(--gx-ty), 0) scale(1.38); }
+    }
+    /* Smooth GPU-Only Press Feedback on Any Touched Card or Button */
+    .wedge-card:active { transform: scale(0.988); }
+    .tactile-btn:active { transform: scale(0.955) !important; box-shadow: none; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body class="porcelain-bg">
+  <div id="app-wallpaper" class="app-wallpaper" aria-hidden="true"></div>
+  <div id="app-matte-veil" class="app-matte-veil" aria-hidden="true"></div>
   <div class="ios-status-scrim" aria-hidden="true"></div>
+  <div class="ios-bottom-scrim" aria-hidden="true"></div>
+  <div id="global-glass-touch" aria-hidden="true"></div>
 
   <!-- Ambient Chromatic Aura Blobs -->
   <div class="aura-layer" aria-hidden="true">
@@ -1472,15 +1808,19 @@
             </div>
           </div>
         </div>
-        <div class="flex items-center gap-1 flex-shrink-0">
-          <button onclick="manualCloudSync()" class="sync-badge wedge-card tactile-btn w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold text-emerald-600" title="Cloud Sync">☁️</button>
-          <button onclick="toggleStyleFamily()" class="wedge-card tactile-btn w-8 h-8 rounded-full flex items-center justify-center text-xs" title="Switch Porcelain / Wedge"><span class="style-switch-ico">🫧</span></button>
-          <button onclick="openPDFStudio()" class="clay-cobalt tactile-btn w-8 h-8 rounded-full flex items-center justify-center text-xs" title="PDF Studio">📄</button>
-          <button onclick="openRemindersDrawer()" class="wedge-card tactile-btn relative w-8 h-8 rounded-full flex items-center justify-center text-xs" title="Reminders">
-            <span>🔔</span>
-            <span class="notif-badge hidden absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-extrabold flex items-center justify-center">0</span>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button onclick="manualCloudSync()" class="sync-badge hdr-glass-btn tactile-btn text-xs font-extrabold text-emerald-600" style="border-color:rgba(16,185,129,0.48);" title="Cloud Sync">☁️</button>
+          <button onclick="toggleStyleFamily()" class="hdr-glass-btn tactile-btn text-xs text-sky-600" style="border-color:rgba(56,189,248,0.52);" title="Switch Glass / Porcelain"><span class="style-switch-ico">🫧</span></button>
+          <button onclick="openPDFStudio()" class="hdr-glass-btn tactile-btn text-white" style="background:linear-gradient(135deg,#007AFF,#6366F1); border-color:rgba(255,255,255,0.7);" title="PDF Studio">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           </button>
-          <button onclick="openSettings()" class="wedge-card tactile-btn w-8 h-8 rounded-full flex items-center justify-center text-xs" title="Settings">⚙️</button>
+          <button onclick="openRemindersDrawer()" class="hdr-glass-btn tactile-btn relative text-amber-600" style="border-color:rgba(245,158,11,0.5);" title="Reminders">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(245,158,11,0.18)" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-badge hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-extrabold flex items-center justify-center shadow">0</span>
+          </button>
+          <button onclick="openSettings()" class="hdr-glass-btn tactile-btn text-violet-600" style="border-color:rgba(139,92,246,0.48);" title="Settings">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+          </button>
           <button onclick="openAvatarPicker()" class="profile-avatar-btn tactile-btn w-8 h-8 rounded-full overflow-hidden border-2 border-white shadow-md"></button>
         </div>
       </header>
@@ -1532,6 +1872,7 @@
   <input type="file" id="avatar-upload-input" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
   <input type="file" id="json-import-input" accept=".json" class="hidden" onchange="handleImportJSON(event)" />
   <input type="file" id="inline-receipt-input" accept="image/*" capture="environment" class="hidden" onchange="handleInlineReceiptUpload(event)" />
+  <input type="file" id="wallpaper-upload-input" accept="image/*" class="hidden" onchange="handleWallpaperUpload(event)" />
 
   <!-- =======================================================================
        APPLICATION ENGINE
@@ -1614,20 +1955,23 @@
       } catch {}
     }
 
+    // Global 120fps Liquid Glass Touch Droplet (Zero DOM creation — blooms anywhere you touch!)
+    function triggerGlobalGlassTouch(x, y) {
+      const g = document.getElementById('global-glass-touch');
+      if (!g) return;
+      g.style.setProperty('--gx-tx', `${(x - 41).toFixed(1)}px`);
+      g.style.setProperty('--gx-ty', `${(y - 41).toFixed(1)}px`);
+      g.classList.remove('bloom');
+      void g.offsetWidth;
+      g.classList.add('bloom');
+    }
+
     document.addEventListener('pointerdown', (e) => {
-      const btn = e.target.closest('.tactile-btn');
-      if (!btn) return;
-      playClick();
-      const r = btn.getBoundingClientRect();
-      const sz = Math.max(r.width, r.height) * 0.65;
-      const rip = document.createElement('span');
-      rip.className = 'tap-ripple';
-      rip.style.width = rip.style.height = `${sz}px`;
-      rip.style.left = `${e.clientX - r.left - sz / 2}px`;
-      rip.style.top = `${e.clientY - r.top - sz / 2}px`;
-      btn.appendChild(rip);
-      setTimeout(() => rip.remove(), 540);
-    });
+      if (!e.target.closest('#mobile-bottom-nav')) {
+        triggerGlobalGlassTouch(e.clientX, e.clientY);
+      }
+      if (e.target.closest('.tactile-btn')) playClick();
+    }, { passive: true });
 
     let celebTimer = null, newlyAddedId = null;
     function triggerCelebration(title, msg, itemId = null, undoFn = null) {
@@ -2753,18 +3097,36 @@
           ` : ''}
         </div>
 
-        <!-- 6 Tactile Quick-Action Wedge Tiles -->
+        <!-- 6 Curved Matte Wedge-Glass Quick-Action Tiles with Colorful Icons & Clear Rims -->
         <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 mb-4">
-          <button onclick="openQuickAdd('expense')" class="clay-coral tactile-btn rounded-2xl p-3 flex flex-col items-center gap-1"><span class="text-xl">💸</span><span class="text-[11px] font-extrabold">+ Expense</span></button>
-          <button onclick="openAddParkingModal()" class="clay-cobalt tactile-btn rounded-2xl p-3 flex flex-col items-center gap-1"><span class="text-xl">🅿️</span><span class="text-[11px] font-extrabold">+ Parking</span></button>
-          <button onclick="dutySubTab='ot'; setTab('duty');" class="clay-amber tactile-btn rounded-2xl p-3 flex flex-col items-center gap-1"><span class="text-xl">⏱️</span><span class="text-[11px] font-extrabold">Duty Timer</span></button>
-          <button onclick="openLogTradeModal()" class="clay-emerald tactile-btn rounded-2xl p-3 flex flex-col items-center gap-1"><span class="text-xl">📈</span><span class="text-[11px] font-extrabold">+ Trade</span></button>
-          <button onclick="setTab('wallets')" class="clay-violet tactile-btn rounded-2xl p-3 flex flex-col items-center gap-1"><span class="text-xl">✈️</span><span class="text-[11px] font-extrabold">Send INR</span></button>
-          <button onclick="openPDFStudio()" class="wedge-obsidian tactile-btn rounded-2xl p-3 flex flex-col items-center gap-1"><span class="text-xl">📄</span><span class="text-[11px] font-extrabold">PDF Studio</span></button>
+          <button onclick="openQuickAdd('expense')" class="qa-wedge tactile-btn" style="--qa-rim:rgba(249,115,22,0.68); --qa-bg:rgba(255,244,237,0.66); --qa-bg-dark:rgba(249,115,22,0.16); --qa-orb:linear-gradient(135deg,#F97316,#FB7185); --qa-glow:rgba(249,115,22,0.40);">
+            <div class="qa-icon-orb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <span>+ Expense</span>
+          </button>
+          <button onclick="openAddParkingModal()" class="qa-wedge tactile-btn" style="--qa-rim:rgba(0,122,255,0.68); --qa-bg:rgba(239,246,255,0.66); --qa-bg-dark:rgba(0,122,255,0.16); --qa-orb:linear-gradient(135deg,#007AFF,#38BDF8); --qa-glow:rgba(0,122,255,0.40);">
+            <div class="qa-icon-orb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div>
+            <span>+ Parking</span>
+          </button>
+          <button onclick="dutySubTab='ot'; setTab('duty');" class="qa-wedge tactile-btn" style="--qa-rim:rgba(245,158,11,0.72); --qa-bg:rgba(255,250,235,0.66); --qa-bg-dark:rgba(245,158,11,0.16); --qa-orb:linear-gradient(135deg,#D97706,#FBBF24); --qa-glow:rgba(245,158,11,0.42);">
+            <div class="qa-icon-orb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
+            <span>Duty Timer</span>
+          </button>
+          <button onclick="openLogTradeModal()" class="qa-wedge tactile-btn" style="--qa-rim:rgba(16,185,129,0.70); --qa-bg:rgba(236,253,245,0.66); --qa-bg-dark:rgba(16,185,129,0.16); --qa-orb:linear-gradient(135deg,#059669,#34D399); --qa-glow:rgba(16,185,129,0.40);">
+            <div class="qa-icon-orb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+            <span>+ Trade</span>
+          </button>
+          <button onclick="setTab('wallets')" class="qa-wedge tactile-btn" style="--qa-rim:rgba(124,58,237,0.68); --qa-bg:rgba(245,243,255,0.66); --qa-bg-dark:rgba(124,58,237,0.16); --qa-orb:linear-gradient(135deg,#7C3AED,#EC4899); --qa-glow:rgba(124,58,237,0.40);">
+            <div class="qa-icon-orb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+            <span>Send INR</span>
+          </button>
+          <button onclick="openPDFStudio()" class="qa-wedge tactile-btn" style="--qa-rim:rgba(51,65,85,0.65); --qa-bg:rgba(241,245,249,0.70); --qa-bg-dark:rgba(148,163,184,0.16); --qa-orb:linear-gradient(135deg,#1E293B,#475569); --qa-glow:rgba(30,41,59,0.38);">
+            <div class="qa-icon-orb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg></div>
+            <span>PDF Studio</span>
+          </button>
         </div>
 
         <!-- 1st-of-Month Action Checklist Card -->
-        <div class="wedge-card p-5 mb-4">
+        <div class="wedge-card wedge-rim-violet p-5 mb-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <div class="font-display font-extrabold text-base">📋 ${fmtMonthShort(ym)} Action Plan</div>
@@ -2793,17 +3155,17 @@
 
         <!-- Bottom Mini-Widgets: Trading Pulse + Driver Duty + Cash Flow -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div onclick="setTab('trading')" class="wedge-card wedge-hover tactile-btn p-4">
+          <div onclick="setTab('trading')" class="wedge-card wedge-rim-emerald wedge-hover tactile-btn p-4">
             <div class="text-[11px] font-extrabold uppercase text-emerald-600">📈 Live Trading Pulse</div>
             <div class="tabular font-extrabold text-xl mt-1">${fmtUSD(trEq)}</div>
             <div class="text-xs text-emerald-600 font-bold mt-0.5">+${fmtUSD(state.tradingAccounts.reduce((s, a) => s + (a.monthlyProfit[ym] || 0), 0))} this month</div>
           </div>
-          <div onclick="setTab('duty')" class="wedge-card wedge-hover tactile-btn p-4">
+          <div onclick="setTab('duty')" class="wedge-card wedge-rim-amber wedge-hover tactile-btn p-4">
             <div class="text-[11px] font-extrabold uppercase text-amber-600">🚗 Driver Duty &amp; OT</div>
             <div class="tabular font-extrabold text-xl mt-1">${totOT.toFixed(1)}h OT</div>
             <div class="text-xs text-muted tabular mt-0.5">Due now (${fmtMonthShort(pay.otSourceYm)}): OT ${fmtAED(pay.otAmt)} • Park ${fmtAED(pay.parkAmt)}</div>
           </div>
-          <div onclick="setTab('ledger')" class="wedge-card wedge-hover tactile-btn p-4">
+          <div onclick="setTab('ledger')" class="wedge-card wedge-rim-cobalt wedge-hover tactile-btn p-4">
             <div class="text-[11px] font-extrabold uppercase text-blue-600">💸 Monthly Cash Flow</div>
             <div class="tabular font-extrabold text-xl mt-1">${fmtAED(spend)} <span class="text-xs font-normal text-muted">spent</span></div>
             <div class="h-2.5 clay-well overflow-hidden mt-2"><div class="h-full rounded-full clay-coral sheen-bar" style="width:${Math.min(100, Math.round((spend / 4500) * 100))}%;"></div></div>
@@ -4182,6 +4544,59 @@
     async function handleAvatarUpload(e) { const f = e.target.files[0]; if (!f) return; state.avatarPhoto = await compressImageFile(f, 160, 0.8); state.avatarType = 'photo'; saveState(); renderAvatars(); closeSheet(); triggerCelebration('Avatar Updated! ✨', 'Profile photo saved'); }
     function renderAvatars() { const h = state.avatarType === 'photo' && state.avatarPhoto ? `<img src="${state.avatarPhoto}" class="w-full h-full object-cover"/>` : avatarSvg(AVATARS.find((a) => a.id === state.avatarPreset) || AVATARS[0]); document.querySelectorAll('.profile-avatar-btn').forEach((el) => { el.innerHTML = h; }); }
 
+
+    /* =========================================================================
+       12B. EMBEDDED ARTISTIC WALLPAPER STUDIO (HALF-VISIBLE MATTE GLASS DEPTH)
+       ========================================================================= */
+    function svgToDataUri(svgStr) {
+      return `url("data:image/svg+xml,${encodeURIComponent(svgStr)}")`;
+    }
+    const WALLPAPERS = [
+      {
+        id: 'silk-aurora', name: 'Silk Aurora', swatch: 'linear-gradient(135deg,#38BDF8,#34D399,#A78BFA,#FB923C)',
+        uri: svgToDataUri(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1600' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='g0' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#dbeafe'/><stop offset='45%' stop-color='#e0f2fe'/><stop offset='75%' stop-color='#ede9fe'/><stop offset='100%' stop-color='#ffedd5'/></linearGradient><radialGradient id='r1' cx='18%' cy='16%' r='48%'><stop offset='0%' stop-color='#38bdf8' stop-opacity='0.65'/><stop offset='100%' stop-color='#38bdf8' stop-opacity='0'/></radialGradient><radialGradient id='r2' cx='86%' cy='28%' r='52%'><stop offset='0%' stop-color='#34d399' stop-opacity='0.62'/><stop offset='100%' stop-color='#34d399' stop-opacity='0'/></radialGradient><radialGradient id='r3' cx='24%' cy='72%' r='54%'><stop offset='0%' stop-color='#a78bfa' stop-opacity='0.58'/><stop offset='100%' stop-color='#a78bfa' stop-opacity='0'/></radialGradient><radialGradient id='r4' cx='82%' cy='82%' r='46%'><stop offset='0%' stop-color='#fb923c' stop-opacity='0.56'/><stop offset='100%' stop-color='#fb923c' stop-opacity='0'/></radialGradient><linearGradient id='w1' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#2563eb' stop-opacity='0.24'/><stop offset='50%' stop-color='#10b981' stop-opacity='0.22'/><stop offset='100%' stop-color='#7c3aed' stop-opacity='0.20'/></linearGradient></defs><rect width='900' height='1600' fill='url(#g0)'/><rect width='900' height='1600' fill='url(#r1)'/><rect width='900' height='1600' fill='url(#r2)'/><rect width='900' height='1600' fill='url(#r3)'/><rect width='900' height='1600' fill='url(#r4)'/><path d='M-80 420 C 200 220, 480 620, 980 340 L 980 760 C 560 940, 260 560, -80 820 Z' fill='url(#w1)'/><path d='M-60 980 C 260 760, 620 1180, 980 900 L 980 1320 C 620 1480, 260 1120, -60 1360 Z' fill='url(#w1)' opacity='0.78'/><circle cx='720' cy='210' r='160' fill='#ffffff' fill-opacity='0.26'/><circle cx='180' cy='1120' r='210' fill='#ffffff' fill-opacity='0.20'/></svg>`)
+      },
+      {
+        id: 'dubai-sunset', name: 'Dubai Dunes', swatch: 'linear-gradient(135deg,#F97316,#EC4899,#6366F1,#0EA5E9)',
+        uri: svgToDataUri(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1600' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='ds0' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#e0e7ff'/><stop offset='38%' stop-color='#fce7f3'/><stop offset='72%' stop-color='#ffedd5'/><stop offset='100%' stop-color='#dbeafe'/></linearGradient><radialGradient id='ds1' cx='76%' cy='18%' r='42%'><stop offset='0%' stop-color='#f59e0b' stop-opacity='0.66'/><stop offset='100%' stop-color='#f59e0b' stop-opacity='0'/></radialGradient><radialGradient id='ds2' cx='22%' cy='46%' r='52%'><stop offset='0%' stop-color='#ec4899' stop-opacity='0.48'/><stop offset='100%' stop-color='#ec4899' stop-opacity='0'/></radialGradient><radialGradient id='ds3' cx='70%' cy='82%' r='54%'><stop offset='0%' stop-color='#6366f1' stop-opacity='0.52'/><stop offset='100%' stop-color='#6366f1' stop-opacity='0'/></radialGradient></defs><rect width='900' height='1600' fill='url(#ds0)'/><rect width='900' height='1600' fill='url(#ds1)'/><rect width='900' height='1600' fill='url(#ds2)'/><rect width='900' height='1600' fill='url(#ds3)'/><path d='M0 720 Q 260 560 520 710 T 900 660 L 900 1600 L 0 1600 Z' fill='#f97316' fill-opacity='0.14'/><path d='M0 980 Q 320 820 620 960 T 900 920 L 900 1600 L 0 1600 Z' fill='#6366f1' fill-opacity='0.16'/><path d='M0 1240 Q 280 1120 600 1260 T 900 1210 L 900 1600 L 0 1600 Z' fill='#0ea5e9' fill-opacity='0.18'/></svg>`)
+      },
+      {
+        id: 'emerald-oasis', name: 'Emerald Oasis', swatch: 'linear-gradient(135deg,#059669,#06B6D4,#2563EB,#FBBF24)',
+        uri: svgToDataUri(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1600' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='eo0' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#d1fae5'/><stop offset='50%' stop-color='#cffafe'/><stop offset='100%' stop-color='#dbeafe'/></linearGradient><radialGradient id='eo1' cx='20%' cy='20%' r='50%'><stop offset='0%' stop-color='#10b981' stop-opacity='0.60'/><stop offset='100%' stop-color='#10b981' stop-opacity='0'/></radialGradient><radialGradient id='eo2' cx='82%' cy='55%' r='52%'><stop offset='0%' stop-color='#06b6d4' stop-opacity='0.58'/><stop offset='100%' stop-color='#06b6d4' stop-opacity='0'/></radialGradient><radialGradient id='eo3' cx='30%' cy='86%' r='48%'><stop offset='0%' stop-color='#3b82f6' stop-opacity='0.52'/><stop offset='100%' stop-color='#3b82f6' stop-opacity='0'/></radialGradient></defs><rect width='900' height='1600' fill='url(#eo0)'/><rect width='900' height='1600' fill='url(#eo1)'/><rect width='900' height='1600' fill='url(#eo2)'/><rect width='900' height='1600' fill='url(#eo3)'/><path d='M-60 280 C 280 120, 560 480, 960 240 L 960 640 C 560 820, 240 460, -60 660 Z' fill='#059669' fill-opacity='0.14'/><path d='M-60 920 C 300 740, 600 1120, 960 860 L 960 1280 C 580 1440, 260 1080, -60 1320 Z' fill='#0284c7' fill-opacity='0.15'/></svg>`)
+      },
+      {
+        id: 'midnight-prism', name: 'Midnight Prism', swatch: 'linear-gradient(135deg,#0F172A,#2563EB,#7C3AED,#10B981)',
+        uri: svgToDataUri(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1600' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='mp0' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#0b1120'/><stop offset='50%' stop-color='#111c38'/><stop offset='100%' stop-color='#090d1a'/></linearGradient><radialGradient id='mp1' cx='22%' cy='20%' r='52%'><stop offset='0%' stop-color='#2563eb' stop-opacity='0.72'/><stop offset='100%' stop-color='#2563eb' stop-opacity='0'/></radialGradient><radialGradient id='mp2' cx='82%' cy='42%' r='50%'><stop offset='0%' stop-color='#10b981' stop-opacity='0.58'/><stop offset='100%' stop-color='#10b981' stop-opacity='0'/></radialGradient><radialGradient id='mp3' cx='26%' cy='78%' r='54%'><stop offset='0%' stop-color='#7c3aed' stop-opacity='0.64'/><stop offset='100%' stop-color='#7c3aed' stop-opacity='0'/></radialGradient></defs><rect width='900' height='1600' fill='url(#mp0)'/><rect width='900' height='1600' fill='url(#mp1)'/><rect width='900' height='1600' fill='url(#mp2)'/><rect width='900' height='1600' fill='url(#mp3)'/><path d='M-80 460 C 220 260, 560 660, 980 380 L 980 720 C 560 940, 220 560, -80 780 Z' fill='#38bdf8' fill-opacity='0.14'/></svg>`)
+      },
+    ];
+
+    function applyWallpaper(id, customDataUrl = null) {
+      const wpEl = document.getElementById('app-wallpaper');
+      if (!wpEl) return;
+      if (customDataUrl) {
+        try { localStorage.setItem('mn_custom_wallpaper', customDataUrl); localStorage.setItem('mn_wallpaper_id', 'custom'); } catch {}
+        wpEl.style.backgroundImage = `url("${customDataUrl}")`;
+        return;
+      }
+      const chosenId = id || localStorage.getItem('mn_wallpaper_id') || 'silk-aurora';
+      if (chosenId === 'custom') {
+        const saved = localStorage.getItem('mn_custom_wallpaper');
+        if (saved) { wpEl.style.backgroundImage = `url("${saved}")`; return; }
+      }
+      const wp = WALLPAPERS.find((w) => w.id === chosenId) || WALLPAPERS[0];
+      try { localStorage.setItem('mn_wallpaper_id', wp.id); } catch {}
+      wpEl.style.backgroundImage = wp.uri;
+    }
+
+    async function handleWallpaperUpload(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const url = await compressImageFile(f, 960, 0.72);
+      applyWallpaper('custom', url);
+      closeSheet();
+      triggerCelebration('Wallpaper Set! 🖼️', 'Half-visible matte glass backdrop updated');
+      e.target.value = '';
+    }
+
     const THEME_LIST = [
       { id:'ios-glass',      lbl:'iOS Glass',      family:'glass',     meta:'#e9eef7' },
       { id:'ios-glass-dark', lbl:'iOS Glass Dark', family:'glass',     meta:'#080c15' },
@@ -4203,6 +4618,8 @@
       const badge = t.family === 'glass' ? { lbl:'🫧 iOS Glass', ico:'🫧' } : t.family === 'porcelain' ? { lbl:'🏛️ Porcelain', ico:'🏛️' } : { lbl:'💎 Wedge', ico:'💎' };
       document.querySelectorAll('.style-switch-lbl').forEach((el) => el.textContent = badge.lbl);
       document.querySelectorAll('.style-switch-ico').forEach((el) => el.textContent = badge.ico);
+      if (t.id === 'ios-glass-dark' && (localStorage.getItem('mn_wallpaper_id') || 'silk-aurora') !== 'custom') applyWallpaper('midnight-prism');
+      else if (t.id === 'ios-glass' && localStorage.getItem('mn_wallpaper_id') === 'midnight-prism') applyWallpaper('silk-aurora');
       if (save) saveState();
     }
     function toggleStyleFamily() {
@@ -4269,6 +4686,15 @@
             </div>
             <div class="grid grid-cols-2 gap-1.5">
               ${THEME_LIST.filter((t) => t.family === 'wedge').map((t)=>`<button onclick="applyTheme('${t.id}'); openSettings();" class="tactile-btn py-2 rounded-xl text-xs font-bold ${state.theme===t.id?'clay-violet':'clay-well'}">💎 ${t.lbl}</button>`).join('')}
+            </div>
+            <div class="pt-2 border-t space-y-2" style="border-color:var(--divider);">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase text-muted">🖼️ Half-Visible Matte Backdrop</span>
+                <button type="button" onclick="document.getElementById('wallpaper-upload-input').click()" class="text-[11px] font-extrabold text-blue-600">📷 Upload Photo</button>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5">
+                ${WALLPAPERS.map((w)=>`<button type="button" onclick="applyWallpaper('${w.id}'); openSettings();" class="tactile-btn p-1.5 rounded-xl clay-well flex flex-col items-center gap-1 ${(localStorage.getItem('mn_wallpaper_id')||'silk-aurora')===w.id?'ring-2 ring-blue-500':''}"><span class="w-full h-6 rounded-lg block" style="background:${w.swatch};"></span><span class="text-[9px] font-bold truncate w-full text-center">${w.name.split(' ')[0]}</span></button>`).join('')}
+              </div>
             </div>
           </div>
 
@@ -4359,32 +4785,33 @@
        13. NAVIGATION, RENDER LOOP & BOOT
        ========================================================================= */
     const NAV = [
-      { id:'overview',  lbl:'Overview', ic:'🏠',
-        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="svg-accent-fill" fill="none" d="M3.5 10.6L12 3.8l8.5 6.8V19a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-8.4z"/><path d="M9.5 21v-6.5h5V21"/></svg>' },
-      { id:'ledger',    lbl:'Ledger',   ic:'🧾',
-        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect class="svg-accent-fill" fill="none" x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></svg>' },
-      { id:'duty',      lbl:'Duty/Pay', ic:'🚗',
-        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="svg-accent-fill" fill="none" d="M5 14l1.5-5.2A2.5 2.5 0 0 1 8.9 7h6.2a2.5 2.5 0 0 1 2.4 1.8L19 14v4.5a1.5 1.5 0 0 1-1.5 1.5H16a1.5 1.5 0 0 1-1.5-1.5V18h-5v.5A1.5 1.5 0 0 1 8 20H6.5A1.5 1.5 0 0 1 5 18.5V14z"/><circle cx="8" cy="14.2" r="1.1" fill="currentColor"/><circle cx="16" cy="14.2" r="1.1" fill="currentColor"/></svg>' },
-      { id:'liability', lbl:'Liability',ic:'🤝',
-        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="svg-accent-fill" fill="none" d="M12 3l7.5 3.2v5.6c0 4.7-3.2 7.8-7.5 9.2-4.3-1.4-7.5-4.5-7.5-9.2V6.2L12 3z"/><path d="M9.2 12.2l1.9 1.9 3.8-4"/></svg>' },
-      { id:'trading',   lbl:'Trading',  ic:'📈',
-        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect class="svg-accent-fill" fill="none" x="3.5" y="4" width="17" height="16" rx="3"/><path d="M7.5 15l3-3.5 2.5 2 3.8-4.8"/><path d="M14.2 8.7h2.6v2.6"/></svg>' },
-      { id:'wallets',   lbl:'Home INR', ic:'✈️',
-        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="svg-accent-fill" fill="none" d="M21 4L3.8 11.2c-.9.4-.8 1.6.1 1.9l4.8 1.5 2 5.2c.3.9 1.5 1 2 .2l2.6-3.7 4.4 2.4c.8.4 1.8-.1 1.9-1L22.5 5.3c.1-1-.7-1.6-1.5-1.3z"/><path d="M9 14.5L21 4"/></svg>' },
+      { id:'overview',  lbl:'Overview', ic:'🏠', color:'#007AFF', bg:'rgba(0,122,255,0.16)', bgStrong:'rgba(0,122,255,0.26)', glow:'rgba(0,122,255,0.28)',
+        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="svg-accent-fill" fill="none" d="M3.5 10.6L12 3.8l8.5 6.8V19a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-8.4z"/><path d="M9.5 21v-6.5h5V21"/></svg>' },
+      { id:'ledger',    lbl:'Ledger',   ic:'🧾', color:'#F97316', bg:'rgba(249,115,22,0.16)', bgStrong:'rgba(249,115,22,0.26)', glow:'rgba(249,115,22,0.28)',
+        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="svg-accent-fill" fill="none" x="4" y="3.5" width="16" height="17" rx="3.5"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></svg>' },
+      { id:'duty',      lbl:'Duty/Pay', ic:'🚗', color:'#D97706', bg:'rgba(217,119,6,0.16)', bgStrong:'rgba(217,119,6,0.26)', glow:'rgba(245,158,11,0.30)',
+        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="svg-accent-fill" fill="none" d="M5 14l1.5-5.2A2.5 2.5 0 0 1 8.9 7h6.2a2.5 2.5 0 0 1 2.4 1.8L19 14v4.5a1.5 1.5 0 0 1-1.5 1.5H16a1.5 1.5 0 0 1-1.5-1.5V18h-5v.5A1.5 1.5 0 0 1 8 20H6.5A1.5 1.5 0 0 1 5 18.5V14z"/><circle cx="8" cy="14.2" r="1.2" fill="currentColor"/><circle cx="16" cy="14.2" r="1.2" fill="currentColor"/></svg>' },
+      { id:'liability', lbl:'Liability',ic:'🤝', color:'#E11D48', bg:'rgba(225,29,72,0.16)', bgStrong:'rgba(225,29,72,0.26)', glow:'rgba(225,29,72,0.28)',
+        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="svg-accent-fill" fill="none" d="M12 3l7.5 3.2v5.6c0 4.7-3.2 7.8-7.5 9.2-4.3-1.4-7.5-4.5-7.5-9.2V6.2L12 3z"/><path d="M9.2 12.2l1.9 1.9 3.8-4"/></svg>' },
+      { id:'trading',   lbl:'Trading',  ic:'📈', color:'#059669', bg:'rgba(5,150,105,0.16)', bgStrong:'rgba(5,150,105,0.26)', glow:'rgba(16,185,129,0.28)',
+        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="svg-accent-fill" fill="none" x="3.5" y="4" width="17" height="16" rx="3.5"/><path d="M7.5 15l3-3.5 2.5 2 3.8-4.8"/><path d="M14.2 8.7h2.6v2.6"/></svg>' },
+      { id:'wallets',   lbl:'Home INR', ic:'✈️', color:'#7C3AED', bg:'rgba(124,58,237,0.16)', bgStrong:'rgba(124,58,237,0.26)', glow:'rgba(124,58,237,0.28)',
+        svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="svg-accent-fill" fill="none" d="M21 4L3.8 11.2c-.9.4-.8 1.6.1 1.9l4.8 1.5 2 5.2c.3.9 1.5 1 2 .2l2.6-3.7 4.4 2.4c.8.4 1.8-.1 1.9-1L22.5 5.3c.1-1-.7-1.6-1.5-1.3z"/><path d="M9 14.5L21 4"/></svg>' },
     ];
 
     /* =========================================================================
-       13B. APPLE iOS 26 LIQUID GLASS MAGNIFYING LOUPE SPRING-PHYSICS ENGINE
+       13B. 120FPS APPLE iOS 26 COLORFUL LIQUID GLASS MAGNIFYING LOUPE ENGINE
        ========================================================================= */
     const lgDock = {
       mounted: false,
-      W: 0, slotW: 0, pillW: 0, padX: 4,
+      W: 0, left: 0, slotW: 0, pillW: 0, padX: 4,
       curX: 0, targetX: 0, velX: 0,
       curSX: 1, targetSX: 1, velSX: 0,
       curSY: 1, targetSY: 1, velSY: 0,
       isDragging: false, dragMoved: false, startClientX: 0,
       hoverIdx: 0, lastTickIdx: -1,
       glideUntil: 0, rafId: null,
+      loupeEl: null, lensEl: null, baseItems: null,
     };
 
     function lgActiveIdx() {
@@ -4397,21 +4824,28 @@
       return Math.max(3, Math.min(lgDock.W - lgDock.pillW - 3, center - lgDock.pillW / 2));
     }
 
+    function lgTintForIndex(idx) {
+      const item = NAV[idx] || NAV[0];
+      if (!lgDock.loupeEl) return;
+      lgDock.loupeEl.style.setProperty('--loupe-tint', item.bg);
+      lgDock.loupeEl.style.setProperty('--loupe-glow', item.glow);
+    }
+
     function lgMeasure(snapImmediate = false) {
       const nav = document.getElementById('mobile-bottom-nav');
-      const loupe = document.getElementById('lg-loupe');
-      const lens = document.getElementById('lg-tabs-lens');
-      if (!nav || !loupe || !lens) return;
+      if (!nav || !lgDock.loupeEl || !lgDock.lensEl) return;
       const rect = nav.getBoundingClientRect();
       if (rect.width < 40) return;
       lgDock.W = rect.width;
+      lgDock.left = rect.left;
       lgDock.slotW = (rect.width - lgDock.padX * 2) / NAV.length;
       lgDock.pillW = Math.min(lgDock.slotW + 8, rect.width / NAV.length + 6);
-      loupe.style.width = lgDock.pillW.toFixed(2) + 'px';
-      lens.style.width = rect.width.toFixed(2) + 'px';
+      lgDock.loupeEl.style.width = lgDock.pillW.toFixed(2) + 'px';
+      lgDock.lensEl.style.width = rect.width.toFixed(2) + 'px';
       const idx = lgActiveIdx();
       lgDock.targetX = lgSlotX(idx);
-      if (snapImmediate || lgDock.curX === 0 && idx > 0) {
+      lgTintForIndex(idx);
+      if (snapImmediate || (lgDock.curX === 0 && idx > 0)) {
         lgDock.curX = lgDock.targetX;
         lgDock.velX = 0;
         lgApplyFrame();
@@ -4419,22 +4853,19 @@
     }
 
     function lgSyncBaseHighlight() {
-      const base = document.getElementById('lg-tabs-base');
-      if (!base) return;
+      if (!lgDock.baseItems) return;
       const showRestHide = !lgDock.isDragging && performance.now() > lgDock.glideUntil;
       const actIdx = lgActiveIdx();
-      base.querySelectorAll('.lg-tab-item').forEach((el, i) => {
-        el.classList.toggle('is-active-rest', showRestHide && i === actIdx);
-      });
+      for (let i = 0; i < lgDock.baseItems.length; i++) {
+        lgDock.baseItems[i].classList.toggle('is-active-rest', showRestHide && i === actIdx);
+      }
     }
 
     function lgApplyFrame() {
-      const loupe = document.getElementById('lg-loupe');
-      const lens = document.getElementById('lg-tabs-lens');
-      if (!loupe || !lens) return;
-      const skew = Math.max(-2.6, Math.min(2.6, lgDock.velX * 0.085));
-      loupe.style.transform = `translate3d(${lgDock.curX.toFixed(2)}px, 0, 0) scale(${lgDock.curSX.toFixed(4)}, ${lgDock.curSY.toFixed(4)}) skewX(${skew.toFixed(2)}deg)`;
-      lens.style.transform = `translate3d(${(-lgDock.curX).toFixed(2)}px, 0, 0)`;
+      if (!lgDock.loupeEl || !lgDock.lensEl) return;
+      const skew = Math.max(-2.4, Math.min(2.4, lgDock.velX * 0.08));
+      lgDock.loupeEl.style.transform = `translate3d(${lgDock.curX.toFixed(2)}px, 0, 0) scale(${lgDock.curSX.toFixed(4)}, ${lgDock.curSY.toFixed(4)}) skewX(${skew.toFixed(2)}deg)`;
+      lgDock.lensEl.style.transform = `translate3d(${(-lgDock.curX).toFixed(2)}px, 0, 0)`;
     }
 
     function lgStartLoop() {
@@ -4444,28 +4875,25 @@
         const gliding = now < lgDock.glideUntil;
         const activeLiquid = lgDock.isDragging || gliding;
 
-        const loupe = document.getElementById('lg-loupe');
-        if (loupe) loupe.classList.toggle('is-liquid', activeLiquid);
+        if (lgDock.loupeEl) lgDock.loupeEl.classList.toggle('is-liquid', activeLiquid);
 
         // Velocity-reactive liquid droplet stretch & bloom
-        const stretch = activeLiquid ? Math.min(0.18, Math.abs(lgDock.velX) * 0.0085) : 0;
+        const stretch = activeLiquid ? Math.min(0.16, Math.abs(lgDock.velX) * 0.008) : 0;
         lgDock.targetSX = activeLiquid ? (1.16 + stretch) : 1.0;
-        lgDock.targetSY = activeLiquid ? (1.26 - stretch * 0.42) : 1.0;
+        lgDock.targetSY = activeLiquid ? (1.24 - stretch * 0.40) : 1.0;
 
-        // Spring physics for X, scaleX, scaleY
-        const kX = lgDock.isDragging ? 0.34 : 0.22;
-        const dX = lgDock.isDragging ? 0.64 : 0.72;
+        const kX = lgDock.isDragging ? 0.38 : 0.25;
+        const dX = lgDock.isDragging ? 0.62 : 0.70;
         lgDock.velX = (lgDock.velX + (lgDock.targetX - lgDock.curX) * kX) * dX;
         lgDock.curX += lgDock.velX;
 
-        lgDock.velSX = (lgDock.velSX + (lgDock.targetSX - lgDock.curSX) * 0.24) * 0.68;
+        lgDock.velSX = (lgDock.velSX + (lgDock.targetSX - lgDock.curSX) * 0.28) * 0.66;
         lgDock.curSX += lgDock.velSX;
 
-        lgDock.velSY = (lgDock.velSY + (lgDock.targetSY - lgDock.curSY) * 0.24) * 0.68;
+        lgDock.velSY = (lgDock.velSY + (lgDock.targetSY - lgDock.curSY) * 0.28) * 0.66;
         lgDock.curSY += lgDock.velSY;
 
         lgApplyFrame();
-        lgSyncBaseHighlight();
 
         const settled = !activeLiquid
           && Math.abs(lgDock.targetX - lgDock.curX) < 0.15 && Math.abs(lgDock.velX) < 0.08
@@ -4491,9 +4919,11 @@
       const newX = lgSlotX(idx);
       const dist = Math.abs(newX - lgDock.curX);
       lgDock.targetX = newX;
+      lgTintForIndex(idx);
       if (animateBloom && dist > 4) {
-        lgDock.glideUntil = performance.now() + 310;
+        lgDock.glideUntil = performance.now() + 280;
       }
+      lgSyncBaseHighlight();
       lgStartLoop();
     }
 
@@ -4503,7 +4933,7 @@
       lgDock.mounted = true;
 
       const itemsMarkup = NAV.map((n, i) => `
-        <button type="button" class="lg-tab-item" data-tab="${n.id}" data-idx="${i}" aria-label="${n.lbl}">
+        <button type="button" class="lg-tab-item" data-tab="${n.id}" data-idx="${i}" style="--tab-c:${n.color}; --tab-bg:${n.bg}; --tab-bg-strong:${n.bgStrong};" aria-label="${n.lbl}">
           ${n.svg}
           <span>${n.lbl}</span>
         </button>
@@ -4518,16 +4948,17 @@
           </div>
         </div>
       `;
+      lgDock.loupeEl = document.getElementById('lg-loupe');
+      lgDock.lensEl = document.getElementById('lg-tabs-lens');
+      lgDock.baseItems = document.querySelectorAll('#lg-tabs-base .lg-tab-item');
 
       const idxFromClientX = (clientX) => {
-        const rect = nav.getBoundingClientRect();
-        const relX = Math.max(0, Math.min(rect.width - 1, clientX - rect.left));
+        const relX = Math.max(0, Math.min(lgDock.W - 1, clientX - lgDock.left));
         return Math.max(0, Math.min(NAV.length - 1, Math.floor((relX - lgDock.padX) / Math.max(1, lgDock.slotW))));
       };
 
       const targetFromClientX = (clientX) => {
-        const rect = nav.getBoundingClientRect();
-        const relX = clientX - rect.left;
+        const relX = clientX - lgDock.left;
         return Math.max(3, Math.min(lgDock.W - lgDock.pillW - 3, relX - lgDock.pillW / 2));
       };
 
@@ -4542,6 +4973,8 @@
         lgDock.hoverIdx = idx;
         lgDock.lastTickIdx = idx;
         lgDock.targetX = targetFromClientX(e.clientX);
+        lgTintForIndex(idx);
+        lgSyncBaseHighlight();
         try { nav.setPointerCapture(e.pointerId); } catch {}
         playClick();
         lgStartLoop();
@@ -4555,6 +4988,7 @@
         if (idx !== lgDock.lastTickIdx) {
           lgDock.lastTickIdx = idx;
           lgDock.hoverIdx = idx;
+          lgTintForIndex(idx);
           playClick();
         }
         lgStartLoop();
@@ -4567,7 +5001,8 @@
         const idx = idxFromClientX(e.clientX);
         const targetId = NAV[idx].id;
         lgDock.targetX = lgSlotX(idx);
-        lgDock.glideUntil = performance.now() + (lgDock.dragMoved ? 90 : 260);
+        lgTintForIndex(idx);
+        lgDock.glideUntil = performance.now() + (lgDock.dragMoved ? 80 : 240);
         if (targetId !== activeTab) {
           activeTab = targetId;
           renderDesktopNav();
@@ -4667,6 +5102,7 @@
     window.addEventListener('DOMContentLoaded', async () => {
       registerServiceWorker();
       applyTheme(localStorage.getItem('mn_theme_pref') || 'ios-glass', false);
+      applyWallpaper();
       updateAuthDial();
       document.getElementById('splash-logo').innerHTML = getMNLogoSVG(true);
       document.getElementById('sidebar-logo').innerHTML = getMNLogoSVG(false);
